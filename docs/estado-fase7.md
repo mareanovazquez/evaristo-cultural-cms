@@ -8,7 +8,7 @@ Estado al 11/11/2026. Lo duradero de la fase 7. El plan con el que se llegó has
 
 **Esperando a la editorial:**
 - que elija el hosting: al 11/11/2026 Roxana tiene las opciones y las está evaluando. Si dijera que no al VPS, se evaluaron dos escenarios (volver a WordPress con un tema nuevo, o quedarse con la copia de todo lo publicado): los dos son posibles con lo que ya está en Drive;
-- el texto de «Quiénes somos» (hoy hay uno provisorio, la presentación de la editorial);
+- el texto de «Quiénes somos» sobre la revista (hoy está la presentación de Evaristo Editorial, en la versión que pasó Mariano el 27/11/2026; falta la mención a Evaristo Cultural, que Mariano ya le pidió a Roxana);
 - los datos para el correo del formulario de contacto: el correo de la editorial donde tienen que llegar los mensajes (llegan con «Responder» a quien escribió; no hay pantalla de gestión);
 - la devolución sobre los cambios del front «menos lavado».
 
