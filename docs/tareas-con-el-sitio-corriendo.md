@@ -1,6 +1,15 @@
 # Tareas para hacer con el sitio corriendo
 
-Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el panel, una vez que el sitio esté publicado** (decisión 90 de `plan-implementacion.md`). No bloquean el lanzamiento. Al terminar cada una, tacharla acá; cuando estén todas, borrar este documento (con `git rm`, sacando su fila del índice de `CLAUDE.md`).
+Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el panel, una vez que el sitio esté publicado** (decisión 90 de `plan-implementacion.md`). No bloquean el lanzamiento.
+
+**Cambio del 27/11/2026 (decisión 93):** se empiezan **antes del lanzamiento**, con el panel en la Lenovo contra la base real (`npm run dev`, sin `--base-dev`) y un respaldo de la real antes de cada jornada. Antes de la primera jornada:
+1. Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`.
+2. En el `.env`: `MEDIA_DIR` = `CMS-EVARISTO(ASSETS)\wordpress-2026-10-31\originales`; `MEDIA_DIR_SUBIDAS` = una carpeta nueva solo para la real (va al VPS como `/srv/evaristo/datos/subidas`); `MEDIA_DIR_VARIANTES` = otra carpeta (caché, se puede borrar).
+3. Crear el primer administrador en la real: `npm run usuario:crear -- --base-real --email=<correo> --nombre="<Nombre>" --rol=ADMINISTRADOR`.
+
+Orden: primero lo mecánico (puntos 1 y 4: textos alternativos «null», títulos vacíos y dudosos, notas al pie) y los listados para que Roxana decida (puntos 2 y 3, firmas y autorías); los ~1.037 de Textos y los 2.431 textos alternativos pendientes siguen después del lanzamiento. Al instalar el VPS, el último respaldo es lo que se carga y **no se edita más en la Lenovo**; lo que falte, en el servidor.
+
+Al terminar cada una, tacharla acá; cuando estén todas, borrar este documento (con `git rm`, sacando su fila del índice de `CLAUDE.md`).
 
 ## 1. Textos alternativos «null» y «undefined» (5 imágenes)
 

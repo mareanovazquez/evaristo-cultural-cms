@@ -4,12 +4,12 @@ Estado al 11/11/2026. Lo duradero de la fase 7. El plan con el que se llegó has
 
 ## Dónde estamos
 
-**La migración está hecha y verificada (7/11/2026), y el despliegue está preparado (11/11/2026).** Falta el lanzamiento, que espera que la editorial elija el hosting (un VPS).
+**La migración está hecha y verificada (7/11/2026), y el despliegue está preparado (11/11/2026).** Falta el lanzamiento: la editorial aprobó el VPS el 27/11/2026, y la elección del proveedor y la configuración empiezan el lunes 30/11/2026.
 
 **Esperando a la editorial:**
-- que elija el hosting: al 11/11/2026 Roxana tiene las opciones y las está evaluando. Si dijera que no al VPS, se evaluaron dos escenarios (volver a WordPress con un tema nuevo, o quedarse con la copia de todo lo publicado): los dos son posibles con lo que ya está en Drive;
+- ~~que elija el hosting~~: **Roxana dio el OK al VPS (27/11/2026).** La búsqueda del proveedor y la configuración arrancan el lunes 30/11/2026, siguiendo `guia-despliegue.md` (requisitos en «Lo que falta para el lanzamiento», punto 1; el correo, en «Antes de empezar: el correo» de la guía);
 - el texto de «Quiénes somos» sobre la revista (hoy está la presentación de Evaristo Editorial, en la versión que pasó Mariano el 27/11/2026; falta la mención a Evaristo Cultural, que Mariano ya le pidió a Roxana);
-- los datos para el correo del formulario de contacto: el correo de la editorial donde tienen que llegar los mensajes (llegan con «Responder» a quien escribió; no hay pantalla de gestión);
+- los datos para el correo del formulario de contacto: el correo de la editorial donde tienen que llegar los mensajes (llegan con «Responder» a quien escribió; no hay pantalla de gestión), y averiguar si la editorial tiene casillas `@evaristocultural.com.ar` y dónde (si están en Hostinger, vencen el 28/11/2026) y de dónde sale el correo con un VPS: lo que hay que averiguar y las opciones están en `guia-despliegue.md`, «Antes de empezar: el correo» (27/11/2026);
 - la devolución sobre los cambios del front «menos lavado».
 
 **Hecho el 11/11/2026 (cierre de la jornada):**

@@ -27,6 +27,25 @@ internet ──443──> Caddy (HTTPS, Let's Encrypt) ──> Node 127.0.0.1:30
 
 En los comandos, `admin` es tu usuario con sudo en el servidor e `IP` su dirección.
 
+## Antes de empezar: el correo (a averiguar)
+
+Anotado el 27/11/2026, sin resolver. El sitio manda correos en dos casos: el formulario de contacto y la recuperación de contraseña del panel. Un VPS no suele traer correo (a diferencia de un hosting compartido) y muchos proveedores bloquean el envío por defecto. **No montar un servidor de correo propio en el VPS**: es delicado de mantener y los mensajes terminan en spam.
+
+**Qué averiguar:**
+1. **¿La editorial tiene hoy casillas `@evaristocultural.com.ar`, y dónde están?** Si están en Hostinger, pueden dejar de funcionar cuando vence el plan (28/11/2026). Preguntarle a Roxana o mirar en hPanel si hay cuentas de correo creadas.
+2. **¿El proveedor del VPS elegido ofrece correo** (casillas o envío por SMTP) y permite el envío saliente?
+3. **¿Dónde quiere recibir los mensajes del formulario la editorial** (`CONTACTO_DESTINO`)? Puede ser cualquier casilla, un Gmail incluido: los mensajes llevan Reply-To a quien escribió, así que se contestan con «Responder». Para contestar como `@evaristocultural.com.ar` desde un Gmail, se configura «Enviar como».
+4. **¿Quién administra los DNS del dominio?** Cualquier opción de abajo necesita cargar registros (MX, SPF, DKIM).
+
+**Opciones para el remitente** (`CORREO_REMITENTE`, desde dónde salen los correos):
+- **Un servicio de envío** (Brevo, Amazon SES u otro), con `no-responder@evaristocultural.com.ar` y SPF y DKIM en los DNS. El plan gratis alcanza. Es independiente del hosting.
+- **Casillas del dominio contratadas aparte** (Zoho Mail, Google Workspace o el correo que venda el proveedor), usando su SMTP. Sirve también para que la editorial tenga direcciones propias.
+- **El SMTP de un Gmail** (`smtp.gmail.com`, puerto 465, con contraseña de aplicación y la verificación en dos pasos activada). Es lo más simple: no hace falta configurar SPF ni DKIM, y el límite es de unos 500 envíos por día. La desventaja: los correos, incluida la recuperación de contraseña, salen desde ese Gmail.
+
+**Lo que no hay que hacer:** poner una dirección `@gmail.com` como remitente y mandar por el SMTP del hosting o de otro servicio. Gmail lo rechaza o lo manda a spam.
+
+Con lo que se decida, completar las variables del paso 5 y probar un envío real del formulario y de la recuperación de contraseña.
+
 ## 1. Primer ingreso y seguridad básica
 
 1. Entrar con lo que dé el proveedor (en general `ssh root@IP`, con la clave SSH que se cargó al crear el VPS).
@@ -122,7 +141,7 @@ sudo chmod 600 /srv/evaristo/app/.env
 sudo -u evaristo nano /srv/evaristo/app/.env
 ```
 
-Completar `CLAVE_APP` en `DATABASE_URL` y, cuando estén, los datos del SMTP (`SMTP_*`, `CONTACTO_DESTINO`, `CORREO_REMITENTE`; ver el README). Sin `SMTP_HOST`, el formulario de contacto responde «No pudimos enviar el mensaje» (en producción no hay envío a la consola). **Una configuración del SMTP a medias impide arrancar el servicio**, con un mensaje que dice qué falta.
+Completar `CLAVE_APP` en `DATABASE_URL` y, cuando estén, los datos del SMTP (`SMTP_*`, `CONTACTO_DESTINO`, `CORREO_REMITENTE`; ver el README y «Antes de empezar: el correo»). Sin `SMTP_HOST`, el formulario de contacto responde «No pudimos enviar el mensaje» (en producción no hay envío a la consola). **Una configuración del SMTP a medias impide arrancar el servicio**, con un mensaje que dice qué falta.
 
 ## 6. Los datos: la base y las imágenes
 
