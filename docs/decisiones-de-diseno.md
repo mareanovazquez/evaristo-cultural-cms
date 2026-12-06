@@ -10,7 +10,7 @@ El CMS evita las roturas de plugins, temas y PHP de WordPress. Hay 2.637 artícu
 
 La identidad visual del sitio se define acá. Los colores, la tipografía, el espaciado y los componentes sirven de base para escribir las hojas de variables del frontend. El criterio general es de revista y no de blog: todos los artículos se ven iguales y se leen en una sola columna.
 
-> El panel de administración **no** usa estas decisiones: tiene un estilo propio y neutro (decidido el 21/10/2026, ver `estado-fase4.md`). Lo de acá es para el sitio público.
+> El panel de administración **no** usa estas decisiones: tiene un estilo propio y neutro (decidido el 21/10/2026, ver `estado-fase4.md`). Lo de acá es para el sitio público. **Excepción, la tipografía (5/12/2026, Mariano):** el panel usa Inter en todo y Fraunces (600) en los títulos de pantalla y de las ventanas, servidas desde el propio panel (`apps/panel/src/fuentes/`, sin Google Fonts); los colores del panel no cambian.
 
 ## Decisiones tomadas
 

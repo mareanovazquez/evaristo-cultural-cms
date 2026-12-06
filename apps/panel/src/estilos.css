@@ -1,5 +1,11 @@
-/* Panel de administración: aspecto de herramienta de trabajo, neutro (decidido el 21/10/2026: no comparte la identidad del sitio).
-   Grises, un único color de acento para las acciones y colores de estado solo donde informan algo. */
+/* Panel de administración: aspecto de herramienta de trabajo (decidido el 21/10/2026: no comparte los colores del sitio).
+   Grises, un único color de acento para las acciones y colores de estado solo donde informan algo.
+   Tipografía (5/12/2026, Mariano): las del sitio, servidas desde el propio panel (sin Google Fonts). Inter en todo y Fraunces solo en
+   los títulos de pantalla y de las ventanas. Archivos variables, subconjunto latino, de @fontsource-variable 5.3.0 (licencia OFL, en fuentes/). */
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./fuentes/inter-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: italic; font-display: swap; font-weight: 100 900; src: url("./fuentes/inter-latin-wght-italic.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("./fuentes/fraunces-latin-standard-normal.woff2") format("woff2"); }
+
 :root {
   --fondo: #f4f4f2;
   --superficie: #ffffff;
@@ -17,14 +23,15 @@
   --ok-fondo: #e8f4ec;
   --radio: 4px;
   color-scheme: light;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-titulos: "Fraunces", Georgia, "Times New Roman", serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.5;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--fondo); color: var(--texto); }
-h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 1rem; }
+h1 { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.6rem; line-height: 1.2; margin: 0 0 1rem; }
 a { color: var(--acento); }
 a:hover { color: var(--acento-oscuro); }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
@@ -215,7 +222,7 @@ a.titulo-articulo:hover { color: var(--acento); text-decoration: underline; }
 .modal-container { background: var(--superficie); border-radius: var(--radio); width: 100%; max-width: 34rem; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 .modal-ancho { max-width: 56rem; }
 .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--borde); background: var(--fondo); }
-.modal-header h3 { margin: 0; font-size: 1.05rem; }
+.modal-header h3 { margin: 0; font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.15rem; }
 .btn-close { background: none; border: 0; font-size: 1.75rem; line-height: 1; color: var(--texto-suave); cursor: pointer; min-width: 44px; min-height: 44px; }
 .btn-close:hover { color: var(--texto); }
 .modal-toolbar { display: flex; align-items: center; gap: 0.35rem; padding: 0.4rem 1.25rem; border-bottom: 1px solid var(--borde); }
