@@ -27,7 +27,7 @@ La paleta tiene tres colores: un acento verde agua, un blanco cálido y un negro
 | 19/10/2026 | Imágenes | border-radius: 0px (esquinas rectas) |
 | 19/10/2026 | Botones y tarjetas | border-radius: 4px |
 | 19/10/2026 | Modo oscuro | Segunda etapa. Los tokens se nombran por función (bg, surface, text, border, accent) para poder remapearlos después sin tocar los componentes |
-| 19/10/2026 | Íconos | Lucide (lucide.dev) para todo el sistema, con trazo de 1,5px |
+| 19/10/2026 | Íconos | Lucide (lucide.dev) para todo el sistema, con trazo de 1,5px. Se copian como SVG, sin la dependencia, con su licencia ISC al lado (`LICENCIA-lucide.txt` en `apps/sitio/src/components/` y `apps/panel/src/`). **El panel tenía íconos propios hasta el 6/12/2026**, cuando pasó a Lucide (`lucide-static` 1.77.0) a pedido de Mariano; ese día se agregó también el aviso de licencia que faltaba en el sitio |
 | 20/10/2026 | Letra capital | Opcional por artículo, en el primer párrafo del cuerpo y activable desde el panel; viene desactivada por defecto en los artículos nuevos y el editor la activa con la casilla (ver Letra capital) |
 | 20/10/2026 | Notas al pie | Numeradas en el texto y reunidas al final de la nota, con vínculo de ida y vuelta (ver Notas al pie) |
 | 20/10/2026 | Imágenes dentro del cuerpo | Se muestran con su proporción original, sin recorte, y con una altura máxima del 80% de la altura de la pantalla. La imagen de portada y las tarjetas siguen con proporción fija (ver Imágenes dentro del cuerpo) |
