@@ -14,6 +14,13 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 | **D. Listados para Roxana** | Puntos 2 y 3 (`sin-asignar`, borradores, los 32 sin título) y las autorías dudosas: Claude arma las listas, Roxana decide, se aplica | Lo que esté resuelto |
 | **E. Después del lanzamiento** | Las 44 direcciones numéricas (5/12/2026), `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
 
+**Fase C, en tres etapas (decidido por Mariano el 6/12/2026), una por jornada y en este orden:**
+1. **Las 11 firmas en el cuerpo** (`firma_en_cuerpo`): 4435 (con el cargo), 4649 (coautor Darío Durban, que WordPress no tiene) y 9 de cuentas de revistaseda donde la firma es el autor real (4640, 4642, 4644, 4645, 4647, 4650, 4657, 5339 y 5377): quitar la línea «Por …» y, si corresponde, cargar el autor correcto. Detalle en `pendientes.md`, sección 7. Es la más rápida.
+2. **Los 51 títulos con el autor adentro** (`revisar_autor_en_titulo`): revisar cada uno y, si corresponde, pasar el nombre a la bajada.
+3. **Las ~40 notas al pie que no cierran** (entre otras, el 620 con el ancla al final de la nota, el 2435 con 59 marcas sin nota y el 34 con una primera nota «Notas:»): la más laboriosa, cada una puede tener un problema distinto.
+
+Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (solo lectura), como en la fase B; Mariano corrige desde el panel y Claude verifica en la base. La fase D (listas para Roxana) se puede preparar en paralelo.
+
 **Fase A, paso a paso:**
 1. ✅ Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`. Primer respaldo de las jornadas: `evaristo_cms-jornada-correcciones-2026-12-06T0151Z.sql` (5/12/2026, 64 MB, 18 tablas, completo). Los siguientes, con el mismo nombre y su fecha.
 2. ✅ Carpetas de imágenes (5/12/2026): están en `.env.real` (fuera de git, sin claves), que `npm run dev:real` superpone al `.env`, así el desarrollo contra `_dev` sigue con las suyas. `MEDIA_DIR` = `CMS-EVARISTO(ASSETS)\wordpress-2026-10-31\originales`; `MEDIA_DIR_SUBIDAS` = `CMS-EVARISTO(ASSETS)\real\subidas` (va al VPS como `/srv/evaristo/datos/subidas`); `MEDIA_DIR_VARIANTES` = `CMS-EVARISTO(ASSETS)\real\variantes` (caché, se puede borrar).

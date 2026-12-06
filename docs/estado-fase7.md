@@ -1,6 +1,6 @@
 # Fase 7: migración completa y lanzamiento
 
-Estado al 11/11/2026. Lo duradero de la fase 7. El plan con el que se llegó hasta acá, etapa por etapa, está en `plan-proximos-pasos.md` (temporal); las decisiones, en `plan-implementacion.md` (79 a 91); la guía para instalar el sitio, en `guia-despliegue.md`; los pendientes técnicos, en `pendientes.md`; lo manual para después del lanzamiento, en `tareas-con-el-sitio-corriendo.md`.
+Estado al 6/12/2026. Lo duradero de la fase 7. El plan con el que se llegó hasta acá, etapa por etapa, está en `plan-proximos-pasos.md` (temporal); las decisiones, en `plan-implementacion.md` (79 a 91); la guía para instalar el sitio, en `guia-despliegue.md`; los pendientes técnicos, en `pendientes.md`; lo manual para después del lanzamiento, en `tareas-con-el-sitio-corriendo.md`.
 
 ## Dónde estamos
 
@@ -12,7 +12,13 @@ Estado al 11/11/2026. Lo duradero de la fase 7. El plan con el que se llegó has
 - los datos para el correo del formulario de contacto: el correo de la editorial donde tienen que llegar los mensajes (llegan con «Responder» a quien escribió; no hay pantalla de gestión), y de dónde sale el correo con un VPS (la editorial **no tiene** casillas `@evaristocultural.com.ar`, 5/12/2026; se ve con lo que ofrezca el proveedor): lo que hay que averiguar y las opciones están en `guia-despliegue.md`, «Antes de empezar: el correo» (27/11/2026);
 - la devolución sobre los cambios del front «menos lavado».
 
-**Hecho el 11/11/2026 (cierre de la jornada):**
+**Hecho el 5 y 6/12/2026 (cierre de la jornada, 6/12):**
+- **Correcciones (decisión 93):** las fases A a E definidas; A y B hechas y verificadas en la real (respaldo `evaristo_cms-jornada-correcciones-2026-12-06T0151Z.sql`; administrador de Mariano creado; 5 textos alternativos «null»; títulos de 767, 774 y 198). Las 44 direcciones numéricas y las palabras dudosas en títulos pasan a la fase E.
+- **Panel** (detalle en `estado-fase4.md`, paso 8): ventana de confirmación propia en lugar de `window.confirm`; Inter y Fraunces servidas desde el panel; la hora con «am» y «pm»; «Editar» y «Ver en el sitio» como botones de ícono en el listado; íconos de Lucide (con la licencia ISC en el panel y en el sitio); sin scroll de costado en el celular. `test:pantalla`: 101.
+- **Correo:** la editorial no tiene casillas `@evaristocultural.com.ar`; se ve con el proveedor del VPS.
+- Sin push (lo hace Mariano). `ESCRITURA_REAL_HABILITADA` sigue en `false` (no se usó: las correcciones van por el panel).
+
+**Hecho el 11/11/2026:**
 - **Para la editorial**, por si se arrepiente de algo o le pasa algo al equipo: el paquete de garantía de WordPress (base y `uploads`, con `LEEME` y hashes) y la copia navegable sin conexión de los 2.637 publicados, los dos ya en Drive, compartidos con la directora.
 - **Sitio:** la página de contacto con su formulario (front, API y envío por SMTP con `nodemailer`), «Quiénes somos» con texto provisorio, «Autores» solo en el footer, campos de formulario con fondo #f5f5f3, y **el `<head>` para buscadores y redes** (canónica, descripción, Open Graph con la imagen de cada nota) con **la redirección de las páginas sin barra final** (punto 6).
 - **Panel:** **recuperación de contraseña por correo** (decisión 92): «¿Olvidaste tu contraseña?» en el ingreso, enlace que vale una hora y una sola vez, con el mismo SMTP del formulario. Su migración, `recuperacion_clave`, está aplicada en `_dev`, `_test` y **la real** (con aprobación y respaldo previo: `CMS-EVARISTO(ASSETS)\respaldos\evaristo_cms-antes-recuperacion-clave-2026-11-11T2024Z.sql`; los datos no cambiaron).
@@ -20,7 +26,7 @@ Estado al 11/11/2026. Lo duradero de la fase 7. El plan con el que se llegó has
 - **Despliegue:** la guía para un VPS genérico y los archivos de `despliegue/`, con los respaldos y la prueba de restauración probados en la Lenovo.
 
 **Lo que sigue (no depende del proveedor):**
-0. **Correcciones del contenido migrado antes de lanzar (decisión 93), divididas en las fases A a E el 5/12/2026** (`tareas-con-el-sitio-corriendo.md`). **Fases A (5/12/2026) y B (6/12/2026) hechas**: respaldo, `.env.real` y `npm run dev:real`, administrador en la real, textos alternativos «null» y títulos. Sigue la fase C.
+0. **Correcciones del contenido migrado antes de lanzar (decisión 93), divididas en las fases A a E el 5/12/2026** (`tareas-con-el-sitio-corriendo.md`). **Fases A (5/12/2026) y B (6/12/2026) hechas**: respaldo, `.env.real` y `npm run dev:real`, administrador en la real, textos alternativos «null» y títulos. **Sigue la fase C, en tres etapas** (firmas en el cuerpo, títulos con el autor adentro, notas al pie; detalle en `tareas-con-el-sitio-corriendo.md`). Antes de la jornada: respaldo de la real.
 1. **Cierre de la fase 4** (punto 9). **Quedó pendiente a pedido de Mariano (11/11/2026):** repasar los mensajes del panel (la parte técnica) y coordinar con Roxana la prueba con alguien de la editorial (`guia-prueba-editorial.md`).
 2. Los cambios del front «menos lavado», cuando haya devolución de la directora.
 3. Opcional: borrar `plan-proximos-pasos.md` (temporal; lo vigente ya está acá y en `pendientes.md`).
