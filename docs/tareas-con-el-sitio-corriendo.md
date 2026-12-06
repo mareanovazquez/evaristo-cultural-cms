@@ -9,10 +9,10 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 | Fase | Qué | ¿Antes del lanzamiento? |
 |---|---|---|
 | **A. Preparación** | Respaldo, carpetas de imágenes de la real, primer administrador y una edición de prueba (abajo) | Sí |
-| **B. Arreglos puntuales** | Punto 1 (textos alternativos «null»), los títulos vacíos (5562 y 5602), los slugs numéricos (4265 y 15027) y los casos sueltos de `pendientes.md`, sección 7 (19899, 593, 18633) | Sí |
+| **B. Arreglos puntuales** | Punto 1 (textos alternativos «null»), los títulos vacíos (5562 y 5602), los casos sueltos de `pendientes.md`, sección 7 (19899, 593, 18633) | Sí |
 | **C. Títulos y notas al pie** | `revisar_autor_en_titulo` (51), las ~40 notas al pie que no cierran (2435, 620, 34…) y las 11 firmas en el cuerpo (`firma_en_cuerpo`) | Conviene |
 | **D. Listados para Roxana** | Puntos 2 y 3 (`sin-asignar`, borradores, los 32 sin título) y las autorías dudosas: Claude arma las listas, Roxana decide, se aplica | Lo que esté resuelto |
-| **E. Después del lanzamiento** | `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
+| **E. Después del lanzamiento** | Las 44 direcciones numéricas (5/12/2026), `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
 
 **Fase A, paso a paso:**
 1. ✅ Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`. Primer respaldo de las jornadas: `evaristo_cms-jornada-correcciones-2026-12-06T0151Z.sql` (5/12/2026, 64 MB, 18 tablas, completo). Los siguientes, con el mismo nombre y su fecha.
@@ -32,6 +32,20 @@ Vinieron así de WordPress. En cada una, escribir un texto alternativo real (o d
 | 684 | El regreso de Yen-Tchin-King | `lafcadio-1-466e76d8bce5.jpg` (alt «undefined»; bajada del Internet Archive el 7/11/2026) |
 | 686 | Chile-Asia: Es tiempo de iniciar un diálogo intercultural | `chile1.jpg` (alt «undefined») |
 | 687 | La felicidad de Tomo-chan | `banana1.jpg` y `banana2.jpg` (alt «undefined») |
+
+En el panel: `http://127.0.0.1:3000/admin/articulos/<id>` (los cuatro están publicados: después de corregir, «Publicar cambios»).
+
+## Fase B: los títulos (revisado en la real el 5/12/2026)
+
+| Id (CMS) | wpId | Hoy | Qué hacer |
+|---|---|---|---|
+| 767 | 5562 | «Artículo a titular 5562» (título provisorio de la migración) | Ponerle título. Es el prólogo de Rubén Darío a un libro de Enrique Gómez Carrillo sobre Japón («Es Gómez Carrillo que vuelve del Japón»); tiene 36 notas en texto plano |
+| 774 | 5602 | «Artículo a titular 5602» (ídem) | Ponerle título. Trata de Sherezade y *Las mil y una noches* («La figura del cuenta-cuentos…») |
+| 198 | 593 | «Entrevista a Yasukata Tsutsui» | **El nombre está mal escrito:** es Yasu**ta**ka (así lo escribe el cuerpo). Corregirlo y, si se quiere seguir la regla de las entrevistas, pasar «Entrevista a Yasutaka Tsutsui» a la bajada y darle un título propio |
+| 2183 | 18633 | «Entrevista a Juan Mendoza» (en WordPress el título venía vacío tras la barra) | Igual que el anterior: si se sigue la regla, a la bajada y un título propio (la novela de la que habla es *Mi reflejo en una montaña cubierta de nieve*) |
+| 117 | 19899 | «Millie Jackson», bajada «I Cry» (en WordPress, «MILLIE JACKSON \| I Cry») | Mirar si queda bien así; si no, se deja como está |
+
+**Direcciones numéricas:** no son 2 sino **44** publicados con slug numérico (vienen así de WordPress, por ejemplo `/2007/02/17/4265/`; `1917` es el título de la película y está bien). Cambiarlos se hace desde el panel despublicando y volviendo a publicar con la fecha original y la dirección nueva (la API crea la redirección 301 desde la vieja), unos 2 minutos por artículo. **Decidido por Mariano (5/12/2026): van en la fase E**, después del lanzamiento (funcionan; es solo estético).
 
 ## 2. Artículos en `sin-asignar`
 
