@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useSearchParams } from "react-router";
 import { ErrorApi, pedirApi } from "../api";
 import { BotonIcono } from "../BotonIcono";
+import { confirmar } from "../confirmar";
 import { Icono } from "../iconos";
 import { Tooltip } from "../Tooltip";
 import { useSesion } from "../sesion";
@@ -244,7 +245,8 @@ function Lista({ tipo }: { tipo: Tipo }) {
                       if (bien) setUniendo(null);
                     }}
                     alEliminar={async () => {
-                      if (window.confirm(`¿Eliminar ${c.articulo} ${c.singular} «${i.nombre}»? No se puede deshacer.`)) await hacer(`${c.ruta}/${i.id}`, "DELETE", undefined, `Eliminamos ${c.articulo} ${c.singular} «${i.nombre}».`);
+                      if (await confirmar({ titulo: `¿Eliminar ${c.articulo} ${c.singular}?`, texto: `Se elimina «${i.nombre}». No se puede deshacer.`, boton: "Eliminar", peligro: true }))
+                        await hacer(`${c.ruta}/${i.id}`, "DELETE", undefined, `Eliminamos ${c.articulo} ${c.singular} «${i.nombre}».`);
                     }}
                   />
                 );
@@ -440,8 +442,16 @@ function FilaItem({
                     type="button"
                     className="boton boton-peligro"
                     disabled={ocupado}
-                    onClick={() => {
-                      if (window.confirm(`¿Unir «${vista.sobrante.nombre}» con «${vista.elegida.nombre}»? «${vista.sobrante.nombre}» deja de existir y no se puede deshacer.`)) void alUnirConfirmado(Number(destino));
+                    onClick={async () => {
+                      if (
+                        await confirmar({
+                          titulo: `¿Unir «${vista.sobrante.nombre}» con «${vista.elegida.nombre}»?`,
+                          texto: `«${vista.sobrante.nombre}» deja de existir y no se puede deshacer.`,
+                          boton: "Unir",
+                          peligro: true,
+                        })
+                      )
+                        void alUnirConfirmado(Number(destino));
                     }}
                   >
                     Unir

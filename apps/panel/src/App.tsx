@@ -1,4 +1,5 @@
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
+import { VentanaConfirmar } from "./confirmar";
 import { Estructura } from "./Estructura";
 import { Articulos } from "./paginas/Articulos";
 import { EditarArticulo } from "./paginas/EditarArticulo";
@@ -48,36 +49,40 @@ function NoEncontrada() {
 
 export function App() {
   return (
-    <Routes>
-      <Route path="/ingresar" element={<Ingreso />} />
-      <Route path="/recuperar" element={<Recuperar />} />
-      <Route path="/restablecer" element={<Restablecer />} />
-      <Route element={<RutaProtegida />}>
-        <Route element={<Estructura />}>
-          <Route index element={<Articulos />} />
-          <Route path="articulos/nuevo" element={<NuevoArticulo />} />
-          <Route path="articulos/:id" element={<EditarArticulo />} />
-          <Route path="cuenta" element={<Cuenta />} />
-          <Route path="autores/:id" element={<EditarAutor />} />
-          <Route element={<ConPermiso permiso="autores.editar.ajenos" />}>
-            <Route path="autores" element={<Autores />} />
+    <>
+      <Routes>
+        <Route path="/ingresar" element={<Ingreso />} />
+        <Route path="/recuperar" element={<Recuperar />} />
+        <Route path="/restablecer" element={<Restablecer />} />
+        <Route element={<RutaProtegida />}>
+          <Route element={<Estructura />}>
+            <Route index element={<Articulos />} />
+            <Route path="articulos/nuevo" element={<NuevoArticulo />} />
+            <Route path="articulos/:id" element={<EditarArticulo />} />
+            <Route path="cuenta" element={<Cuenta />} />
+            <Route path="autores/:id" element={<EditarAutor />} />
+            <Route element={<ConPermiso permiso="autores.editar.ajenos" />}>
+              <Route path="autores" element={<Autores />} />
+            </Route>
+            <Route element={<ConPermiso permiso="revision.usar" />}>
+              <Route path="revision" element={<Revision />} />
+              <Route path="revision/articulos" element={<RevisionLista />} />
+            </Route>
+            <Route element={<ConPermiso permiso="clasificacion.gestionar" />}>
+              <Route path="clasificacion" element={<Clasificacion />} />
+            </Route>
+            <Route element={<ConPermiso permiso="sitio.configurar" />}>
+              <Route path="sitio" element={<Sitio />} />
+            </Route>
+            <Route element={<ConPermiso permiso="usuarios.gestionar" />}>
+              <Route path="usuarios" element={<Usuarios />} />
+            </Route>
+            <Route path="*" element={<NoEncontrada />} />
           </Route>
-          <Route element={<ConPermiso permiso="revision.usar" />}>
-            <Route path="revision" element={<Revision />} />
-            <Route path="revision/articulos" element={<RevisionLista />} />
-          </Route>
-          <Route element={<ConPermiso permiso="clasificacion.gestionar" />}>
-            <Route path="clasificacion" element={<Clasificacion />} />
-          </Route>
-          <Route element={<ConPermiso permiso="sitio.configurar" />}>
-            <Route path="sitio" element={<Sitio />} />
-          </Route>
-          <Route element={<ConPermiso permiso="usuarios.gestionar" />}>
-            <Route path="usuarios" element={<Usuarios />} />
-          </Route>
-          <Route path="*" element={<NoEncontrada />} />
         </Route>
-      </Route>
-    </Routes>
+      </Routes>
+      {/* Después de las pantallas: así queda arriba de cualquier otra ventana abierta. */}
+      <VentanaConfirmar />
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { DESCRIPCION_DE_ROL, NOMBRE_DE_ROL, ROLES, type Rol } from "@evaristo/compartido/permisos";
 import { ErrorApi, pedirApi, type UsuarioAdmin } from "../api";
+import { confirmar } from "../confirmar";
 import { useSesion } from "../sesion";
 import { useTitulo } from "../titulo";
 
@@ -419,8 +420,16 @@ function FichaUsuario({
             type="button"
             className="boton boton-peligro"
             disabled={ocupado}
-            onClick={() => {
-              if (window.confirm(`¿Revocar el acceso de ${usuario.nombre}? No va a poder ingresar y se cierran sus sesiones. Sus artículos y su ficha de autor quedan como están, y se le puede volver a dar acceso.`)) void hacer(`${base}/desactivar`, "POST", {}, "Revocamos su acceso.");
+            onClick={async () => {
+              if (
+                await confirmar({
+                  titulo: `¿Revocar el acceso de ${usuario.nombre}?`,
+                  texto: "No va a poder ingresar y se cierran sus sesiones. Sus artículos y su ficha de autor quedan como están, y se le puede volver a dar acceso.",
+                  boton: "Revocar el acceso",
+                  peligro: true,
+                })
+              )
+                void hacer(`${base}/desactivar`, "POST", {}, "Revocamos su acceso.");
             }}
           >
             Revocar el acceso
@@ -462,9 +471,17 @@ function RestablecerClave({ ocupado, alEnviar }: { ocupado: boolean; alEnviar: (
   return (
     <form
       className="campo"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        if (clave && window.confirm("¿Restablecer la contraseña? Se cierran sus sesiones y tiene que elegir una propia al ingresar.")) void alEnviar(clave).then(() => setClave(""));
+        if (
+          clave &&
+          (await confirmar({
+            titulo: "¿Restablecer la contraseña?",
+            texto: "Se cierran sus sesiones y tiene que elegir una propia al ingresar.",
+            boton: "Restablecer la contraseña",
+          }))
+        )
+          void alEnviar(clave).then(() => setClave(""));
       }}
       noValidate
     >

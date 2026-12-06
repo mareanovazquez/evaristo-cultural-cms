@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { ErrorApi, MAX_BYTES_IMAGEN, pedirApi, subirArchivo, urlImagen, type ImagenDeLista, type RespuestaImagenes, type RespuestaSubida } from '../api'
 import { useAtraparFoco } from './useAtraparFoco'
+import { confirmar } from '../confirmar'
 
 interface SelectorImagenProps {
   onElegir: (imagen: ImagenDeLista) => void
@@ -91,7 +92,7 @@ export function SelectorImagen({ onElegir, onCancelar }: SelectorImagenProps) {
   }
 
   const borrar = async (imagen: ImagenDeLista) => {
-    if (!window.confirm(`¿Borrar la imagen «${imagen.nombreOriginal}»? No se puede deshacer.`)) return
+    if (!(await confirmar({ titulo: '¿Borrar la imagen?', texto: `Se borra «${imagen.nombreOriginal}» de la biblioteca. No se puede deshacer.`, boton: 'Borrar', peligro: true }))) return
     setAviso(null)
     setErrorSubida(null)
     try {

@@ -147,8 +147,8 @@ function MenuUsuario({ nombre, rol, plegado, configuraSitio }: { nombre: string;
             role="menuitem"
             className="popover-item"
             disabled={saliendo}
-            onClick={() => {
-              if (!confirmarSalida()) return;
+            onClick={async () => {
+              if (!(await confirmarSalida())) return;
               setSaliendo(true);
               void salir();
             }}

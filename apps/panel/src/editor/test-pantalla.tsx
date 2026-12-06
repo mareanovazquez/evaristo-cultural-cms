@@ -12,6 +12,7 @@ import { canonico } from './comparar-cuerpos'
 import { tiempos } from '../autoguardado'
 import { tiemposTooltip } from '../Tooltip'
 import { ErrorBoundary } from '../ErrorBoundary'
+import { confirmar, confirmarEnPruebas, VentanaConfirmar } from '../confirmar'
 import { lenguajeComun, problemasEnLenguajeComun } from '../mensajes'
 import { fuente } from '../VistaPrevia'
 import { lectorDeImagen } from '../BannerAdmin'
@@ -81,9 +82,13 @@ tiempos.espera = 1e9
 tiempos.reintento = 1e9
 let respuestaConfirm = true
 const preguntas: string[] = []
-window.confirm = (mensaje?: string) => {
-  preguntas.push(String(mensaje))
+// La ventana de confirmación del panel contesta sola (la ventana real tiene su propia prueba, al final). Ningún aviso puede ir al del navegador.
+confirmarEnPruebas.responder = (o) => {
+  preguntas.push(`${o.titulo} ${o.texto}`)
   return respuestaConfirm
+}
+window.confirm = (mensaje?: string) => {
+  throw new Error(`Se usó window.confirm en lugar de la ventana del panel: ${mensaje}`)
 }
 const portapapeles: string[] = []
 Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t: string) => void portapapeles.push(t) }, configurable: true })
@@ -2841,6 +2846,61 @@ await t('restablecer: con un código vigente, pide la contraseña dos veces, mue
   assert.deepEqual(ultimo, { ruta: '/api/auth/restablecer', cuerpo: { token: CODIGO_BUENO, clave: 'una-clave-nueva-1' } })
   assert.ok([...document.querySelectorAll('a')].some((a) => a.textContent?.trim() === 'Ingresar'))
   await act(async () => r.unmount())
+})
+
+await t('Ventana de confirmación: reemplaza al aviso del navegador, empieza en Cancelar, Escape cancela y lo peligroso va en rojo', async () => {
+  const responder = confirmarEnPruebas.responder
+  confirmarEnPruebas.responder = null
+  document.body.replaceChildren()
+  const div = document.createElement('div')
+  document.body.appendChild(div)
+  const r = createRoot(div)
+  // Una ventana de abajo con su propio Escape: no se tiene que cerrar con el Escape de la confirmación
+  let escapesAbajo = 0
+  const alEscapeAbajo = (e: KeyboardEvent) => { if (e.key === 'Escape') escapesAbajo++ }
+  window.addEventListener('keydown', alEscapeAbajo)
+  try {
+    await act(async () => { r.render(<><button type="button" id="origen">Origen</button><VentanaConfirmar /></>) })
+    const ventana = () => document.querySelector('[role="alertdialog"]')
+    assert.equal(ventana(), null, 'arranca cerrada')
+    ;(document.getElementById('origen') as HTMLButtonElement).focus()
+
+    // Escape cancela y el foco vuelve a donde estaba
+    let respuesta: Promise<boolean>
+    await act(async () => { respuesta = confirmar({ titulo: '¿Despublicar el artículo?', texto: 'Deja de verse en el sitio.', boton: 'Despublicar', peligro: true }) })
+    await hasta(() => document.activeElement?.textContent === 'Cancelar', 'el foco en Cancelar')
+    const v = ventana()!
+    assert.equal(v.getAttribute('aria-modal'), 'true')
+    assert.equal(document.getElementById(v.getAttribute('aria-labelledby')!)!.textContent, '¿Despublicar el artículo?')
+    assert.equal(document.getElementById(v.getAttribute('aria-describedby')!)!.textContent, 'Deja de verse en el sitio.')
+    assert.ok(boton('Despublicar')!.classList.contains('btn-danger'), 'lo peligroso va en rojo')
+    await act(async () => { document.activeElement!.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })) })
+    assert.equal(await respuesta!, false, 'Escape cancela')
+    assert.equal(escapesAbajo, 0, 'y no cierra la ventana de abajo')
+    assert.equal(ventana(), null, 'la ventana se cierra')
+    assert.equal(document.activeElement?.id, 'origen', 'el foco vuelve a donde estaba')
+
+    // Confirmar con el botón; sin peligro, el botón es el principal y el texto de Cancelar se puede cambiar
+    await act(async () => { respuesta = confirmar({ titulo: '¿Publicar los cambios?', texto: 'Se van a ver en el sitio ahora.', boton: 'Publicar cambios', cancelar: 'Todavía no' }) })
+    assert.ok(boton('Publicar cambios')!.classList.contains('btn-primary'))
+    assert.ok(boton('Todavía no'), 'el texto propio de cancelar')
+    await clic(boton('Publicar cambios')!)
+    assert.equal(await respuesta!, true, 'confirma')
+    assert.equal(ventana(), null)
+
+    // Una segunda pregunta antes de contestar la primera: la primera se da por cancelada
+    let primera: Promise<boolean>, segunda: Promise<boolean>
+    await act(async () => { primera = confirmar({ titulo: 'Uno', texto: 'a', boton: 'Sí' }) })
+    await act(async () => { segunda = confirmar({ titulo: 'Dos', texto: 'b', boton: 'Sí' }) })
+    assert.equal(await primera!, false)
+    assert.equal(ventana()!.querySelector('h3')!.textContent, 'Dos')
+    await clic(boton('Cancelar')!)
+    assert.equal(await segunda!, false, 'Cancelar cancela')
+  } finally {
+    window.removeEventListener('keydown', alEscapeAbajo)
+    confirmarEnPruebas.responder = responder
+    await act(async () => r.unmount())
+  }
 })
 
 console.log(`\n${ok} pruebas de la pantalla ok`)

@@ -7,6 +7,7 @@ import { BioEditor } from "../editor/BioEditor";
 import { SelectorImagen } from "../editor/SelectorImagen";
 import { PuntoFocal } from "../PuntoFocal";
 import { useAvisarAlSalir } from "../salida";
+import { confirmar } from "../confirmar";
 import { useSesion } from "../sesion";
 import { useTitulo } from "../titulo";
 
@@ -211,8 +212,16 @@ function Formulario({ carga, recargar }: { carga: Carga; recargar: () => void })
           <button
             type="button"
             className="boton boton-suave"
-            onClick={() => {
-              if (window.confirm("Vas a perder lo que cambiaste en esta pantalla y se va a cargar la versión que guardó la otra persona. ¿Seguís?")) recargar();
+            onClick={async () => {
+              if (
+                await confirmar({
+                  titulo: "¿Cargar la versión nueva?",
+                  texto: "Vas a perder lo que cambiaste en esta pantalla y se va a cargar la versión que guardó la otra persona.",
+                  boton: "Cargar la versión nueva",
+                  peligro: true,
+                })
+              )
+                recargar();
             }}
           >
             Cargar la versión nueva
@@ -422,7 +431,16 @@ function Administracion({ autor, hayCambios }: { autor: AutorFicha; hayCambios: 
   }
 
   async function unir() {
-    if (!vista || !window.confirm(`¿Unir «${vista.sobrante.nombre}» con «${vista.elegido.nombre}»? «${vista.sobrante.nombre}» deja de existir y no se puede deshacer.`)) return;
+    if (
+      !vista ||
+      !(await confirmar({
+        titulo: `¿Unir «${vista.sobrante.nombre}» con «${vista.elegido.nombre}»?`,
+        texto: `«${vista.sobrante.nombre}» deja de existir y no se puede deshacer.`,
+        boton: "Unir",
+        peligro: true,
+      }))
+    )
+      return;
     setOcupado(true);
     try {
       await pedirApi(`/api/admin/autores/${autor.id}/unir`, { metodo: "POST", cuerpo: { destinoId: vista.elegido.id } });
@@ -434,7 +452,7 @@ function Administracion({ autor, hayCambios }: { autor: AutorFicha; hayCambios: 
   }
 
   async function eliminar() {
-    if (!window.confirm(`¿Eliminar a «${autor.nombre}»? No se puede deshacer.`)) return;
+    if (!(await confirmar({ titulo: `¿Eliminar a «${autor.nombre}»?`, texto: "Se elimina su ficha de autor. No se puede deshacer.", boton: "Eliminar", peligro: true }))) return;
     setOcupado(true);
     setError(null);
     try {

@@ -7,6 +7,7 @@ import { ErrorApi, pedirApi, urlImagen, type ArticuloEditable, type Catalogos, t
 import { EditorFicha, EditorGaleria, fichaParaEnviar, type Miniatura } from "../GaleriaYFicha";
 import { PublicarDialog } from "../PublicarDialog";
 import { eliminarArticulo } from "../eliminar-articulo";
+import { confirmar, type OpcionesConfirmar } from "../confirmar";
 import { tiempos } from "../autoguardado";
 import { EditorCuerpo, textoDelEditor } from "../editor/EditorCuerpo";
 import { SelectorImagen } from "../editor/SelectorImagen";
@@ -266,8 +267,16 @@ function Formulario({ articulo, catalogos: catalogosBase, recargar, exito: exito
     const htmlCompleto = `<h1>${escapar(c.titulo)}</h1>${c.bajada ? `<p>${escapar(c.bajada)}</p>` : ""}${html}${notesHtml}`;
     setCopiado((await copiarAlPortapapeles(texto, htmlCompleto)) ? "si" : "no");
   };
-  const cargarVersionNueva = () => {
-    if (window.confirm("Vas a perder lo que escribiste en esta pantalla y se va a cargar la versión que guardó la otra persona. ¿Seguís?")) recargar();
+  const cargarVersionNueva = async () => {
+    if (
+      await confirmar({
+        titulo: "¿Cargar la versión nueva?",
+        texto: "Vas a perder lo que escribiste en esta pantalla y se va a cargar la versión que guardó la otra persona. Si querés conservar tu texto, primero tocá «Copiar mi texto».",
+        boton: "Cargar la versión nueva",
+        peligro: true,
+      })
+    )
+      recargar();
   };
 
   // ---- Descartar los cambios sin publicar ----
@@ -276,7 +285,15 @@ function Formulario({ articulo, catalogos: catalogosBase, recargar, exito: exito
       setAviso("Esperá a que termine de guardar y probá de nuevo.");
       return;
     }
-    if (!window.confirm("Vas a descartar todos los cambios sin publicar y volver a la versión publicada. No se puede deshacer. ¿Seguís?")) return;
+    if (
+      !(await confirmar({
+        titulo: "¿Descartar los cambios?",
+        texto: "Vas a descartar todos los cambios sin publicar y volver a la versión publicada. No se puede deshacer.",
+        boton: "Descartar los cambios",
+        peligro: true,
+      }))
+    )
+      return;
     setDescartando(true);
     setProblemas([]);
     setAviso(null);
@@ -314,8 +331,8 @@ function Formulario({ articulo, catalogos: catalogosBase, recargar, exito: exito
     recargar({ mensaje: programado ? `Quedó programado: se va a ver en el sitio el ${fechaHora.format(new Date(r.publicadoEn))}.` : "Se publicó el artículo.", ruta: programado ? null : r.ruta });
   };
   /** Una acción de publicación sobre un artículo ya guardado: pide confirmación, la manda con la versión y muestra lo que falte. */
-  const accion = async (ruta: "publicar-cambios" | "despublicar", pregunta: string, exitoAlTerminar: () => Exito) => {
-    if (accionando || !window.confirm(pregunta)) return;
+  const accion = async (ruta: "publicar-cambios" | "despublicar", pregunta: OpcionesConfirmar, exitoAlTerminar: () => Exito) => {
+    if (accionando || !(await confirmar(pregunta))) return;
     setExito(null);
     setAviso(null);
     setProblemas([]);
@@ -339,13 +356,22 @@ function Formulario({ articulo, catalogos: catalogosBase, recargar, exito: exito
     }
   };
   const publicarCambios = () =>
-    accion("publicar-cambios", "Los cambios se van a ver en el sitio ahora. ¿Querés publicarlos?", () => ({ mensaje: "Se publicaron los cambios.", ruta: articulo.ruta }));
+    accion(
+      "publicar-cambios",
+      { titulo: "¿Publicar los cambios?", texto: "Los cambios se van a ver en el sitio ahora.", boton: "Publicar cambios" },
+      () => ({ mensaje: "Se publicaron los cambios.", ruta: articulo.ruta }),
+    );
   const despublicar = () =>
     accion(
       "despublicar",
       estado === "PROGRAMADO"
-        ? "Se cancela la programación y el artículo vuelve a ser un borrador. ¿Seguís?"
-        : "El artículo deja de verse en el sitio y vuelve a ser un borrador. Su dirección se guarda por si lo volvés a publicar. ¿Seguís?",
+        ? { titulo: "¿Cancelar la programación?", texto: "Se cancela la programación y el artículo vuelve a ser un borrador.", boton: "Cancelar la programación", cancelar: "Volver", peligro: true }
+        : {
+            titulo: "¿Despublicar el artículo?",
+            texto: "El artículo deja de verse en el sitio y vuelve a ser un borrador. Su dirección se guarda por si lo volvés a publicar.",
+            boton: "Despublicar",
+            peligro: true,
+          },
       () => ({ mensaje: estado === "PROGRAMADO" ? "Se canceló la programación: el artículo es un borrador." : "El artículo dejó de verse en el sitio: es un borrador.", ruta: null }),
     );
 
@@ -809,7 +835,15 @@ function PasarArticulo({ articuloId, creadoPor, usuarios }: { articuloId: number
 
   async function pasar() {
     const destino = usuarios.find((u) => String(u.id) === elegido);
-    if (!destino || !window.confirm(`¿Pasarle este artículo a ${destino.nombre}? Desde ahora es suyo, y quien lo tenía deja de verlo si es redactor.`)) return;
+    if (
+      !destino ||
+      !(await confirmar({
+        titulo: `¿Pasarle este artículo a ${destino.nombre}?`,
+        texto: "Desde ahora es suyo, y quien lo tenía deja de verlo si es redactor.",
+        boton: "Pasar el artículo",
+      }))
+    )
+      return;
     setEnviando(true);
     setMensaje(null);
     try {
