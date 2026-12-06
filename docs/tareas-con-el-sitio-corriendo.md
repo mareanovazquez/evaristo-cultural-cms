@@ -15,10 +15,10 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 | **E. Después del lanzamiento** | `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
 
 **Fase A, paso a paso:**
-1. Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`.
+1. ✅ Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`. Primer respaldo de las jornadas: `evaristo_cms-jornada-correcciones-2026-12-06T0151Z.sql` (5/12/2026, 64 MB, 18 tablas, completo). Los siguientes, con el mismo nombre y su fecha.
 2. ✅ Carpetas de imágenes (5/12/2026): están en `.env.real` (fuera de git, sin claves), que `npm run dev:real` superpone al `.env`, así el desarrollo contra `_dev` sigue con las suyas. `MEDIA_DIR` = `CMS-EVARISTO(ASSETS)\wordpress-2026-10-31\originales`; `MEDIA_DIR_SUBIDAS` = `CMS-EVARISTO(ASSETS)\real\subidas` (va al VPS como `/srv/evaristo/datos/subidas`); `MEDIA_DIR_VARIANTES` = `CMS-EVARISTO(ASSETS)\real\variantes` (caché, se puede borrar).
-3. Crear el primer administrador en la real (la contraseña se escribe por teclado, desde la terminal de Mariano): `npm run usuario:crear -- --base-real --email=<correo> --nombre="<Nombre>" --rol=ADMINISTRADOR`.
-4. `npm run dev:real`, entrar al panel, abrir un artículo, hacer un cambio mínimo, ver que el sitio lo muestre (con sus imágenes) y deshacerlo.
+3. ✅ (5/12/2026, Mariano) Crear el primer administrador en la real (la contraseña se escribe por teclado, desde la terminal de Mariano): `npm run usuario:crear -- --base-real --email=<correo> --nombre="<Nombre>" --rol=ADMINISTRADOR`.
+4. ✅ (5/12/2026: anduvo bien) `npm run dev:real`, entrar al panel, abrir un artículo, hacer un cambio mínimo, ver que el sitio lo muestre (con sus imágenes) y deshacerlo.
 
 Al terminar cada una, tacharla acá; cuando estén todas, borrar este documento (con `git rm`, sacando su fila del índice de `CLAUDE.md`).
 

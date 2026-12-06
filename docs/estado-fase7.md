@@ -20,7 +20,7 @@ Estado al 11/11/2026. Lo duradero de la fase 7. El plan con el que se llegó has
 - **Despliegue:** la guía para un VPS genérico y los archivos de `despliegue/`, con los respaldos y la prueba de restauración probados en la Lenovo.
 
 **Lo que sigue (no depende del proveedor):**
-0. **Correcciones del contenido migrado antes de lanzar (decisión 93), divididas en las fases A a E el 5/12/2026** (`tareas-con-el-sitio-corriendo.md`). **En curso: fase A** (preparación); las carpetas de imágenes de la real ya están (`.env.real` y `npm run dev:real`), faltan el respaldo, el administrador y la edición de prueba.
+0. **Correcciones del contenido migrado antes de lanzar (decisión 93), divididas en las fases A a E el 5/12/2026** (`tareas-con-el-sitio-corriendo.md`). **Fase A hecha el 5/12/2026** (respaldo, `.env.real` y `npm run dev:real`, administrador en la real y edición de prueba); sigue la fase B.
 1. **Cierre de la fase 4** (punto 9). **Quedó pendiente a pedido de Mariano (11/11/2026):** repasar los mensajes del panel (la parte técnica) y coordinar con Roxana la prueba con alguien de la editorial (`guia-prueba-editorial.md`).
 2. Los cambios del front «menos lavado», cuando haya devolución de la directora.
 3. Opcional: borrar `plan-proximos-pasos.md` (temporal; lo vigente ya está acá y en `pendientes.md`).
