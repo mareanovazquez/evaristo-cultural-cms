@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { formatoFecha } from "./fechas";
 import { rutaArticulo } from "@evaristo/compartido/urls";
 import { ErrorApi, pedirApi, type RespuestaPublicar, type RevisionPublicacion } from "./api";
 import { useAtraparFoco } from "./editor/useAtraparFoco";
@@ -20,7 +21,7 @@ interface PublicarDialogProps {
 type Cuando = "ahora" | "original" | "programar";
 
 const fechaLarga = new Intl.DateTimeFormat("es-AR", { dateStyle: "long" });
-const fechaHora = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeStyle: "short" });
+const fechaHora = formatoFecha({ dateStyle: "long", timeStyle: "short" });
 
 /** Valor de <input type="datetime-local"> (hora local) a partir de una fecha. */
 function paraCampo(d: Date): string {

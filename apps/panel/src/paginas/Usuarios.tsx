@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { formatoFecha } from "../fechas";
 import { DESCRIPCION_DE_ROL, NOMBRE_DE_ROL, ROLES, type Rol } from "@evaristo/compartido/permisos";
 import { ErrorApi, pedirApi, type UsuarioAdmin } from "../api";
 import { confirmar } from "../confirmar";
@@ -9,7 +10,7 @@ import { useTitulo } from "../titulo";
 //  - "Revocar el acceso" no borra nada: corta sus sesiones y conserva su ficha de autor y sus artículos.
 //  - La contraseña inicial (y la de un restablecimiento) la escribe el administrador y se la pasa a la persona, que la cambia al ingresar.
 
-const fecha = new Intl.DateTimeFormat("es-AR", { dateStyle: "medium", timeStyle: "short" });
+const fecha = formatoFecha({ dateStyle: "medium", timeStyle: "short" });
 
 /** Una contraseña provisoria legible (sin letras que se confunden), por ejemplo «kd7m-p3qx-w9ta». */
 export function claveProvisoria(): string {

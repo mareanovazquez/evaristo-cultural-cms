@@ -9,7 +9,7 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 | Fase | Qué | ¿Antes del lanzamiento? |
 |---|---|---|
 | **A. Preparación** | Respaldo, carpetas de imágenes de la real, primer administrador y una edición de prueba (abajo) | Sí |
-| **B. Arreglos puntuales** | Punto 1 (textos alternativos «null»), los títulos vacíos (5562 y 5602), los casos sueltos de `pendientes.md`, sección 7 (19899, 593, 18633) | Sí |
+| ✅ **B. Arreglos puntuales** (hecha el 6/12/2026) | Punto 1 (textos alternativos «null»), los títulos vacíos (5562 y 5602), los casos sueltos de `pendientes.md`, sección 7 (19899, 593, 18633) | Sí |
 | **C. Títulos y notas al pie** | `revisar_autor_en_titulo` (51), las ~40 notas al pie que no cierran (2435, 620, 34…) y las 11 firmas en el cuerpo (`firma_en_cuerpo`) | Conviene |
 | **D. Listados para Roxana** | Puntos 2 y 3 (`sin-asignar`, borradores, los 32 sin título) y las autorías dudosas: Claude arma las listas, Roxana decide, se aplica | Lo que esté resuelto |
 | **E. Después del lanzamiento** | Las 44 direcciones numéricas (5/12/2026), `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
@@ -22,7 +22,7 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 
 Al terminar cada una, tacharla acá; cuando estén todas, borrar este documento (con `git rm`, sacando su fila del índice de `CLAUDE.md`).
 
-## 1. Textos alternativos «null» y «undefined» (5 imágenes)
+## 1. ~~Textos alternativos «null» y «undefined» (5 imágenes)~~ ✅ Hecho el 6/12/2026 (fase B; verificado en la real: no queda ninguno)
 
 Vinieron así de WordPress. En cada una, escribir un texto alternativo real (o dejarlo vacío, y queda como pendiente).
 
@@ -35,7 +35,9 @@ Vinieron así de WordPress. En cada una, escribir un texto alternativo real (o d
 
 En el panel: `http://127.0.0.1:3000/admin/articulos/<id>` (los cuatro están publicados: después de corregir, «Publicar cambios»).
 
-## Fase B: los títulos (revisado en la real el 5/12/2026)
+## Fase B: los títulos (revisado en la real el 5/12/2026) ✅ Hecho el 6/12/2026
+
+**Resultado (verificado en la real):** 767 → «El delicioso pueblo de los abanicos» y 774 → «La eternidad y un día» (sin bajada); 198 → «Entrevista a Yasutaka Tsutsui» (nombre corregido, sin bajada); 2183 y 117 quedan como estaban (decisión de Mariano). Queda para la fase E, si se quiere: «Jóse José» (857 y 949), que parece errata de «José José».
 
 | Id (CMS) | wpId | Hoy | Qué hacer |
 |---|---|---|---|

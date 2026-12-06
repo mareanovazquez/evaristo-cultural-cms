@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { formatoFecha } from "../fechas";
 import type { Editor } from "@tiptap/core";
 import { renderArticleBody } from "@evaristo/compartido/render";
 import { Link, useNavigate, useParams } from "react-router";
@@ -20,9 +21,9 @@ import { posicionFocal } from "../vista-previa";
 import { VistaPrevia } from "../VistaPrevia";
 
 const ESTADOS = { PUBLICADO: "Publicado", BORRADOR: "Borrador", PROGRAMADO: "Programado" } as const;
-const hora = new Intl.DateTimeFormat("es-AR", { timeStyle: "short" });
+const hora = formatoFecha({ timeStyle: "short" });
 const fechaLarga = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeZone: "UTC" });
-const fechaHora = new Intl.DateTimeFormat("es-AR", { dateStyle: "long", timeStyle: "short" });
+const fechaHora = formatoFecha({ dateStyle: "long", timeStyle: "short" });
 
 /** Lo que se muestra arriba después de publicar, programar o despublicar (sobrevive a la recarga del artículo). */
 interface Exito {

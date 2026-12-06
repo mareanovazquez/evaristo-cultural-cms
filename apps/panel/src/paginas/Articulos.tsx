@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { formatoFecha } from "../fechas";
 import { Link, useSearchParams } from "react-router";
 import { ErrorApi, pedirApi, type EstadoArticulo, type RespuestaLista } from "../api";
 import { useSesion } from "../sesion";
@@ -13,7 +14,7 @@ const SOLAPAS: Array<{ estado: EstadoArticulo | null; titulo: string }> = [
 ];
 
 const fechaPublicacion = new Intl.DateTimeFormat("es-AR", { dateStyle: "medium", timeZone: "UTC" });
-const fechaEdicion = new Intl.DateTimeFormat("es-AR", { dateStyle: "medium", timeStyle: "short" });
+const fechaEdicion = formatoFecha({ dateStyle: "medium", timeStyle: "short" });
 
 function estadoValido(v: string | null): EstadoArticulo | null {
   return v === "PUBLICADO" || v === "BORRADOR" || v === "PROGRAMADO" ? v : null;
