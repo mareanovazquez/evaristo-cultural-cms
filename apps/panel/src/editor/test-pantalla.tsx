@@ -118,6 +118,7 @@ type UsuarioDeLista = { id: number; email: string; nombre: string; rol: string; 
 let usuarioServido: J = { id: 1, email: 'a@b.c', nombre: 'Prueba', rol: 'ADMINISTRADOR', debeCambiarClave: false, permisos: ['articulos.crear', 'usuarios.gestionar'] }
 const cambiosDeClave: J[] = []
 let listadoSinSesion = false
+let articulosListado: J[] = []
 const salidas: string[] = []
 const pedidosUsuarios: Array<{ ruta: string; metodo: string; cuerpo: J }> = []
 const pasados: number[] = []
@@ -206,7 +207,7 @@ globalThis.fetch = (async (entrada: string | URL | Request, init?: RequestInit) 
   const responder = (estado: number, cuerpo: J) => new Response(JSON.stringify(cuerpo), { status: estado, headers: { 'Content-Type': 'application/json' } })
   if (redCaida && metodo === 'PUT') throw new TypeError('Failed to fetch')
   if (url === '/api/admin/articulos' && metodo === 'GET' && listadoSinSesion) return responder(401, { estado: 'error', mensaje: 'Tenés que ingresar para continuar.' })
-  if (url === '/api/admin/articulos' && metodo === 'GET') return responder(200, { estado: 'ok', total: 0, pagina: 1, paginas: 1, conteos: { BORRADOR: 0, PUBLICADO: 0, PROGRAMADO: 0 }, articulos: [] })
+  if (url === '/api/admin/articulos' && metodo === 'GET') return responder(200, { estado: 'ok', total: articulosListado.length, pagina: 1, paginas: 1, conteos: { BORRADOR: 0, PUBLICADO: 0, PROGRAMADO: 0 }, articulos: articulosListado })
   if (url === '/api/admin/articulos/7/borrador' && metodo === 'DELETE') {
     descartados.push(url)
     conCambiosSinPublicar = false
@@ -2846,6 +2847,48 @@ await t('restablecer: con un código vigente, pide la contraseña dos veces, mue
   assert.deepEqual(ultimo, { ruta: '/api/auth/restablecer', cuerpo: { token: CODIGO_BUENO, clave: 'una-clave-nueva-1' } })
   assert.ok([...document.querySelectorAll('a')].some((a) => a.textContent?.trim() === 'Ingresar'))
   await act(async () => r.unmount())
+})
+
+await t('Listado de artículos: la hora con am y pm, y en cada fila «Editar» y «Ver en el sitio» (apagado si no está publicado)', async () => {
+  const base = { wpId: null, altPendientes: 0, seccion: 'Cine', autores: ['Ana'] }
+  articulosListado = [
+    { ...base, id: 1, titulo: 'Publicado', estado: 'PUBLICADO', publicadoEn: '2020-05-01T00:00:00.000Z', actualizadoEn: new Date(2026, 11, 6, 15, 7).toISOString(), ruta: '/2020/05/01/publicado/' },
+    { ...base, id: 2, titulo: 'Borrador', estado: 'BORRADOR', publicadoEn: null, actualizadoEn: new Date(2026, 11, 6, 9, 5).toISOString(), ruta: null },
+    { ...base, id: 3, titulo: 'Programado', estado: 'PROGRAMADO', publicadoEn: '2099-06-07T15:00:00.000Z', actualizadoEn: new Date(2026, 11, 6, 9, 5).toISOString(), ruta: null },
+  ]
+  try {
+    await irA('/')
+    await hasta(() => document.querySelectorAll('tbody tr').length === 3, 'las filas')
+    const fila = (n: number) => document.querySelectorAll('tbody tr')[n]!
+    const celdas = (n: number) => [...fila(n).querySelectorAll('td')].map((c) => c.textContent!.replace(/\s/g, ' '))
+    assert.equal(celdas(0)[5], '6 dic 2026, 3:07 pm', 'pm sin puntos')
+    assert.equal(celdas(1)[5], '6 dic 2026, 9:05 am', 'am sin puntos')
+    assert.ok(!texto().includes('m.'), 'en ningún lado queda «a. m.» ni «p. m.»')
+    // Publicado: los dos son enlaces; editar va a la pantalla de edición y ver abre el sitio en otra pestaña
+    const editar = fila(0).querySelector<HTMLAnchorElement>('a[aria-label="Editar «Publicado»"]')!
+    assert.equal(editar.getAttribute('href'), '/articulos/1')
+    const ver = fila(0).querySelector<HTMLAnchorElement>('a[aria-label^="Ver «Publicado» en el sitio"]')!
+    assert.equal(ver.getAttribute('href'), '/2020/05/01/publicado/')
+    assert.equal(ver.target, '_blank')
+    assert.ok(fila(0).querySelector('a.titulo-articulo'), 'el título sigue siendo un enlace')
+    assert.ok(!document.querySelector('tbody .ver-en-sitio'), 'ya no está el texto «Ver en el sitio» bajo el título')
+    // Borrador y programado: «Ver» está apagado y el tooltip dice por qué
+    const verApagado = (n: number) => fila(n).querySelector<HTMLButtonElement>('button[aria-label$="en el sitio"]')!
+    assert.equal(verApagado(1).disabled, true)
+    assert.equal(verApagado(2).disabled, true)
+    tiemposTooltip.demora = 5
+    await act(async () => { verApagado(1).parentElement!.dispatchEvent(new window.MouseEvent('mouseover', { bubbles: true })) })
+    await hasta(() => document.querySelector('[role="tooltip"]')?.textContent === 'Todavía no está publicado', 'el motivo en el borrador')
+    await act(async () => { verApagado(1).parentElement!.dispatchEvent(new window.MouseEvent('mouseout', { bubbles: true })) })
+    await act(async () => { verApagado(2).parentElement!.dispatchEvent(new window.MouseEvent('mouseover', { bubbles: true })) })
+    await hasta(() => document.querySelector('[role="tooltip"]')?.textContent === 'Se va a ver cuando salga', 'el motivo en el programado')
+    // Editar lleva a la pantalla de edición
+    await clic(fila(1).querySelector('a[aria-label="Editar «Borrador»"]')!)
+    await hasta(() => !document.querySelector('tbody tr') && document.querySelector('h1')?.textContent !== 'Artículos', 'sale del listado hacia la edición')
+  } finally {
+    tiemposTooltip.demora = 300
+    articulosListado = []
+  }
 })
 
 await t('Ventana de confirmación: reemplaza al aviso del navegador, empieza en Cancelar, Escape cancela y lo peligroso va en rojo', async () => {

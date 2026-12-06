@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { formatoFecha } from "../fechas";
 import { Link, useSearchParams } from "react-router";
 import { ErrorApi, pedirApi, type EstadoArticulo, type RespuestaLista } from "../api";
+import { BotonIcono, EnlaceIcono } from "../BotonIcono";
 import { useSesion } from "../sesion";
 import { useTitulo } from "../titulo";
 
@@ -131,6 +132,9 @@ export function Articulos() {
                 <th scope="col">Estado</th>
                 <th scope="col">Publicación</th>
                 <th scope="col">Última edición</th>
+                <th scope="col">
+                  <span className="solo-lectores">Acciones</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -141,11 +145,6 @@ export function Articulos() {
                       {a.titulo}
                     </Link>
                     {a.altPendientes > 0 && <span className="etiqueta etiqueta-alerta">{a.altPendientes === 1 ? "1 imagen sin texto alternativo" : `${a.altPendientes} imágenes sin texto alternativo`}</span>}
-                    {a.ruta && (
-                      <a className="ver-en-sitio" href={a.ruta} target="_blank" rel="noopener noreferrer">
-                        Ver en el sitio
-                      </a>
-                    )}
                   </td>
                   <td>{a.seccion}</td>
                   <td>{a.autores.length ? a.autores.join(", ") : "—"}</td>
@@ -154,6 +153,16 @@ export function Articulos() {
                   </td>
                   <td>{a.estado === "PROGRAMADO" && a.publicadoEn ? `Sale el ${fechaEdicion.format(new Date(a.publicadoEn))}` : a.publicadoEn ? fechaPublicacion.format(new Date(a.publicadoEn)) : "—"}</td>
                   <td>{fechaEdicion.format(new Date(a.actualizadoEn))}</td>
+                  <td className="celda-acciones">
+                    <span className="acciones-fila">
+                      <EnlaceIcono icono="editar" a={`/articulos/${a.id}`} etiqueta={`Editar «${a.titulo}»`} texto="Editar" />
+                      {a.estado === "PUBLICADO" && a.ruta ? (
+                        <EnlaceIcono icono="ver" href={a.ruta} etiqueta={`Ver «${a.titulo}» en el sitio (se abre en otra pestaña)`} texto="Ver en el sitio" />
+                      ) : (
+                        <BotonIcono icono="ver" etiqueta={`Ver «${a.titulo}» en el sitio`} disabled motivo={a.estado === "PROGRAMADO" ? "Se va a ver cuando salga" : "Todavía no está publicado"} />
+                      )}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>

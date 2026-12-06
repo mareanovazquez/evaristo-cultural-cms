@@ -391,6 +391,10 @@ form.grupo { margin-bottom: 1.25rem; background: var(--superficie); }
 .boton-icono-peligro { color: var(--peligro); background: var(--peligro-fondo); border-color: var(--peligro); }
 .boton-icono-peligro:hover:not(:disabled) { background: #f8dcda; border-color: var(--peligro); }
 .boton-icono:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+a.boton-icono { text-decoration: none; }
+a.boton-icono:hover { color: var(--texto); }
+.celda-acciones { white-space: nowrap; }
+.celda-acciones .acciones-fila { display: inline-flex; gap: 0.4rem; }
 .icono-boton { width: 18px; height: 18px; }
 .tooltip-envoltorio { display: inline-flex; }
 .tooltip { position: fixed; z-index: 300; max-width: min(18rem, calc(100vw - 16px)); padding: 0.35rem 0.6rem; font-size: 0.82rem; font-weight: 500; line-height: 1.35; color: #fff; background: #26262a; border-radius: var(--radio); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); pointer-events: none; }

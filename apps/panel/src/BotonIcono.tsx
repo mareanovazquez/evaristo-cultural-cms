@@ -1,4 +1,5 @@
 import type { MouseEventHandler } from "react";
+import { Link } from "react-router";
 import { Icono, type NombreIcono } from "./iconos";
 import { Tooltip } from "./Tooltip";
 
@@ -26,6 +27,28 @@ export function BotonIcono({ icono, etiqueta, texto, motivo, onClick, disabled, 
       <button type="button" className={`boton-icono${peligro ? " boton-icono-peligro" : ""}`} aria-label={etiqueta} aria-expanded={expandido} disabled={disabled} onClick={onClick}>
         <Icono nombre={icono} clase="icono icono-boton" />
       </button>
+    </Tooltip>
+  );
+}
+
+/**
+ * Enlace con forma de botón de solo ícono y su tooltip (mismo aspecto que BotonIcono). Es un enlace porque lleva a otra página: se puede
+ * abrir en otra pestaña con Ctrl+clic o el botón del medio. Con `a`, es un enlace interno del panel; con `href`, una dirección del sitio,
+ * que se abre en otra pestaña.
+ */
+export function EnlaceIcono({ icono, etiqueta, texto, a, href }: { icono: NombreIcono; etiqueta: string; texto?: string } & ({ a: string; href?: never } | { href: string; a?: never })) {
+  const contenido = <Icono nombre={icono} clase="icono icono-boton" />;
+  return (
+    <Tooltip texto={texto ?? etiqueta}>
+      {a !== undefined ? (
+        <Link className="boton-icono" to={a} aria-label={etiqueta}>
+          {contenido}
+        </Link>
+      ) : (
+        <a className="boton-icono" href={href} target="_blank" rel="noopener noreferrer" aria-label={etiqueta}>
+          {contenido}
+        </a>
+      )}
     </Tooltip>
   );
 }
