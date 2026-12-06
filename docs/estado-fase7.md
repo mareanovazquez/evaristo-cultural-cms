@@ -9,7 +9,7 @@ Estado al 11/11/2026. Lo duradero de la fase 7. El plan con el que se llegó has
 **Esperando a la editorial:**
 - ~~que elija el hosting~~: **Roxana dio el OK al VPS (27/11/2026).** La búsqueda del proveedor y la configuración arrancan el lunes 30/11/2026, siguiendo `guia-despliegue.md` (requisitos en «Lo que falta para el lanzamiento», punto 1; el correo, en «Antes de empezar: el correo» de la guía);
 - el texto de «Quiénes somos» sobre la revista (hoy está la presentación de Evaristo Editorial, en la versión que pasó Mariano el 27/11/2026; falta la mención a Evaristo Cultural, que Mariano ya le pidió a Roxana);
-- los datos para el correo del formulario de contacto: el correo de la editorial donde tienen que llegar los mensajes (llegan con «Responder» a quien escribió; no hay pantalla de gestión), y averiguar si la editorial tiene casillas `@evaristocultural.com.ar` y dónde (si están en Hostinger, vencen el 28/11/2026) y de dónde sale el correo con un VPS: lo que hay que averiguar y las opciones están en `guia-despliegue.md`, «Antes de empezar: el correo» (27/11/2026);
+- los datos para el correo del formulario de contacto: el correo de la editorial donde tienen que llegar los mensajes (llegan con «Responder» a quien escribió; no hay pantalla de gestión), y de dónde sale el correo con un VPS (la editorial **no tiene** casillas `@evaristocultural.com.ar`, 5/12/2026; se ve con lo que ofrezca el proveedor): lo que hay que averiguar y las opciones están en `guia-despliegue.md`, «Antes de empezar: el correo» (27/11/2026);
 - la devolución sobre los cambios del front «menos lavado».
 
 **Hecho el 11/11/2026 (cierre de la jornada):**
@@ -20,6 +20,7 @@ Estado al 11/11/2026. Lo duradero de la fase 7. El plan con el que se llegó has
 - **Despliegue:** la guía para un VPS genérico y los archivos de `despliegue/`, con los respaldos y la prueba de restauración probados en la Lenovo.
 
 **Lo que sigue (no depende del proveedor):**
+0. **Correcciones del contenido migrado antes de lanzar (decisión 93), divididas en las fases A a E el 5/12/2026** (`tareas-con-el-sitio-corriendo.md`). **En curso: fase A** (preparación); las carpetas de imágenes de la real ya están (`.env.real` y `npm run dev:real`), faltan el respaldo, el administrador y la edición de prueba.
 1. **Cierre de la fase 4** (punto 9). **Quedó pendiente a pedido de Mariano (11/11/2026):** repasar los mensajes del panel (la parte técnica) y coordinar con Roxana la prueba con alguien de la editorial (`guia-prueba-editorial.md`).
 2. Los cambios del front «menos lavado», cuando haya devolución de la directora.
 3. Opcional: borrar `plan-proximos-pasos.md` (temporal; lo vigente ya está acá y en `pendientes.md`).

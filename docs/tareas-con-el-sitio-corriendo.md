@@ -2,12 +2,23 @@
 
 Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el panel, una vez que el sitio esté publicado** (decisión 90 de `plan-implementacion.md`). No bloquean el lanzamiento.
 
-**Cambio del 27/11/2026 (decisión 93):** se empiezan **antes del lanzamiento**, con el panel en la Lenovo contra la base real (`npm run dev`, sin `--base-dev`) y un respaldo de la real antes de cada jornada. Antes de la primera jornada:
-1. Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`.
-2. En el `.env`: `MEDIA_DIR` = `CMS-EVARISTO(ASSETS)\wordpress-2026-10-31\originales`; `MEDIA_DIR_SUBIDAS` = una carpeta nueva solo para la real (va al VPS como `/srv/evaristo/datos/subidas`); `MEDIA_DIR_VARIANTES` = otra carpeta (caché, se puede borrar).
-3. Crear el primer administrador en la real: `npm run usuario:crear -- --base-real --email=<correo> --nombre="<Nombre>" --rol=ADMINISTRADOR`.
+**Cambio del 27/11/2026 (decisión 93):** se empiezan **antes del lanzamiento**, con el panel en la Lenovo contra la base real (`npm run dev:real`) y un respaldo de la real antes de cada jornada. Al instalar el VPS, el último respaldo es lo que se carga y **no se edita más en la Lenovo**; lo que falte, en el servidor.
 
-Orden: primero lo mecánico (puntos 1 y 4: textos alternativos «null», títulos vacíos y dudosos, notas al pie) y los listados para que Roxana decida (puntos 2 y 3, firmas y autorías); los ~1.037 de Textos y los 2.431 textos alternativos pendientes siguen después del lanzamiento. Al instalar el VPS, el último respaldo es lo que se carga y **no se edita más en la Lenovo**; lo que falte, en el servidor.
+**Las fases (5/12/2026, a pedido de Mariano):**
+
+| Fase | Qué | ¿Antes del lanzamiento? |
+|---|---|---|
+| **A. Preparación** | Respaldo, carpetas de imágenes de la real, primer administrador y una edición de prueba (abajo) | Sí |
+| **B. Arreglos puntuales** | Punto 1 (textos alternativos «null»), los títulos vacíos (5562 y 5602), los slugs numéricos (4265 y 15027) y los casos sueltos de `pendientes.md`, sección 7 (19899, 593, 18633) | Sí |
+| **C. Títulos y notas al pie** | `revisar_autor_en_titulo` (51), las ~40 notas al pie que no cierran (2435, 620, 34…) y las 11 firmas en el cuerpo (`firma_en_cuerpo`) | Conviene |
+| **D. Listados para Roxana** | Puntos 2 y 3 (`sin-asignar`, borradores, los 32 sin título) y las autorías dudosas: Claude arma las listas, Roxana decide, se aplica | Lo que esté resuelto |
+| **E. Después del lanzamiento** | `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
+
+**Fase A, paso a paso:**
+1. Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`.
+2. ✅ Carpetas de imágenes (5/12/2026): están en `.env.real` (fuera de git, sin claves), que `npm run dev:real` superpone al `.env`, así el desarrollo contra `_dev` sigue con las suyas. `MEDIA_DIR` = `CMS-EVARISTO(ASSETS)\wordpress-2026-10-31\originales`; `MEDIA_DIR_SUBIDAS` = `CMS-EVARISTO(ASSETS)\real\subidas` (va al VPS como `/srv/evaristo/datos/subidas`); `MEDIA_DIR_VARIANTES` = `CMS-EVARISTO(ASSETS)\real\variantes` (caché, se puede borrar).
+3. Crear el primer administrador en la real (la contraseña se escribe por teclado, desde la terminal de Mariano): `npm run usuario:crear -- --base-real --email=<correo> --nombre="<Nombre>" --rol=ADMINISTRADOR`.
+4. `npm run dev:real`, entrar al panel, abrir un artículo, hacer un cambio mínimo, ver que el sitio lo muestre (con sus imágenes) y deshacerlo.
 
 Al terminar cada una, tacharla acá; cuando estén todas, borrar este documento (con `git rm`, sacando su fila del índice de `CLAUDE.md`).
 

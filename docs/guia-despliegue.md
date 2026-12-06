@@ -32,7 +32,7 @@ En los comandos, `admin` es tu usuario con sudo en el servidor e `IP` su direcci
 Anotado el 27/11/2026, sin resolver. El sitio manda correos en dos casos: el formulario de contacto y la recuperación de contraseña del panel. Un VPS no suele traer correo (a diferencia de un hosting compartido) y muchos proveedores bloquean el envío por defecto. **No montar un servidor de correo propio en el VPS**: es delicado de mantener y los mensajes terminan en spam.
 
 **Qué averiguar:**
-1. **¿La editorial tiene hoy casillas `@evaristocultural.com.ar`, y dónde están?** Si están en Hostinger, pueden dejar de funcionar cuando vence el plan (28/11/2026). Preguntarle a Roxana o mirar en hPanel si hay cuentas de correo creadas.
+1. ~~¿La editorial tiene hoy casillas `@evaristocultural.com.ar`?~~ **No tiene (Mariano, 5/12/2026)** y no se sabe si las va a tener. Se ve al elegir el VPS, según lo que ofrezca el proveedor (punto 2).
 2. **¿El proveedor del VPS elegido ofrece correo** (casillas o envío por SMTP) y permite el envío saliente?
 3. **¿Dónde quiere recibir los mensajes del formulario la editorial** (`CONTACTO_DESTINO`)? Puede ser cualquier casilla, un Gmail incluido: los mensajes llevan Reply-To a quien escribió, así que se contestan con «Responder». Para contestar como `@evaristocultural.com.ar` desde un Gmail, se configura «Enviar como».
 4. **¿Quién administra los DNS del dominio?** Cualquier opción de abajo necesita cargar registros (MX, SPF, DKIM).
