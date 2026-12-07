@@ -1569,12 +1569,13 @@ await t('Usuarios: lista, alta con contraseña provisoria que se muestra una vez
   await clic(boton('Nuevo usuario')!)
   assert.ok(document.getElementById('alta-clave'))
   await clic(boton('Crear usuario')!)
-  assert.ok(texto().includes('Completá el email, el nombre y la contraseña provisoria.'))
+  assert.ok(texto().includes('Completá el nombre, el apellido, el email y la contraseña provisoria.'))
   // El botón Generar llena la contraseña con algo legible
   await clic(boton('Generar')!)
   const generada = (document.getElementById('alta-clave') as HTMLInputElement).value
   assert.match(generada, /^[a-z2-9]{4}-[a-z2-9]{4}-[a-z2-9]{4}$/)
-  await escribir(document.getElementById('alta-nombre') as HTMLInputElement, 'Nora Nueva')
+  await escribir(document.getElementById('alta-nombre') as HTMLInputElement, ' Nora ')
+  await escribir(document.getElementById('alta-apellido') as HTMLInputElement, 'Nueva')
   await escribir(document.getElementById('alta-email') as HTMLInputElement, 'repetido@b.c')
   assert.equal((document.getElementById('alta-rol') as HTMLSelectElement).value, 'REDACTOR', 'arranca como redactor, con la ficha por crear')
   await clic(boton('Crear usuario')!)

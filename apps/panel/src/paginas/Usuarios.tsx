@@ -240,6 +240,7 @@ function ElegirFicha({ obligatoria, valor, alCambiar, falla }: { obligatoria: bo
 function FormularioAlta({ falla, alCrear }: { falla: Falla; alCrear: (u: UsuarioAdmin, clave: string) => void }) {
   const [email, setEmail] = useState("");
   const [nombre, setNombre] = useState("");
+  const [apellido, setApellido] = useState("");
   const [rol, setRol] = useState<Rol>("REDACTOR");
   const [clave, setClave] = useState("");
   const [ficha, setFicha] = useState<Ficha>({ modo: "crear" });
@@ -255,8 +256,8 @@ function FormularioAlta({ falla, alCrear }: { falla: Falla; alCrear: (u: Usuario
   async function enviar(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!email.trim() || !nombre.trim() || !clave) {
-      setError("Completá el email, el nombre y la contraseña provisoria.");
+    if (!nombre.trim() || !apellido.trim() || !email.trim() || !clave) {
+      setError("Completá el nombre, el apellido, el email y la contraseña provisoria.");
       return;
     }
     if (ficha?.modo === "vincular" && !ficha.autorId) {
@@ -265,7 +266,7 @@ function FormularioAlta({ falla, alCrear }: { falla: Falla; alCrear: (u: Usuario
     }
     setEnviando(true);
     try {
-      const r = await pedirApi<{ usuario: UsuarioAdmin }>("/api/admin/usuarios", { metodo: "POST", cuerpo: { email, nombre, rol, clave, ...(ficha ? { ficha } : {}) } });
+      const r = await pedirApi<{ usuario: UsuarioAdmin }>("/api/admin/usuarios", { metodo: "POST", cuerpo: { email, nombre: `${nombre.trim()} ${apellido.trim()}`, rol, clave, ...(ficha ? { ficha } : {}) } });
       alCrear(r.usuario, clave);
     } catch (e_) {
       setError(falla(e_, "No se pudo crear el usuario. Probá de nuevo."));
@@ -280,12 +281,17 @@ function FormularioAlta({ falla, alCrear }: { falla: Falla; alCrear: (u: Usuario
       <div className="par-campos">
         <div className="campo">
           <label htmlFor="alta-nombre">Nombre</label>
-          <input id="alta-nombre" type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} />
+          <input id="alta-nombre" type="text" autoComplete="off" value={nombre} onChange={(e) => setNombre(e.target.value)} />
         </div>
         <div className="campo">
-          <label htmlFor="alta-email">Email</label>
-          <input id="alta-email" type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <label htmlFor="alta-apellido">Apellido</label>
+          <input id="alta-apellido" type="text" autoComplete="off" value={apellido} onChange={(e) => setApellido(e.target.value)} />
         </div>
+      </div>
+      {/* Se guarda en un solo campo, «Nombre Apellido» (decidido por Mariano el 7/12/2026): no hay columna de apellido. */}
+      <div className="campo">
+        <label htmlFor="alta-email">Email</label>
+        <input id="alta-email" type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div className="campo">
         <label htmlFor="alta-rol">Rol</label>
