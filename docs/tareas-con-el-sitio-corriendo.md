@@ -11,7 +11,7 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 | **A. Preparación** | Respaldo, carpetas de imágenes de la real, primer administrador y una edición de prueba (abajo) | Sí |
 | ✅ **B. Arreglos puntuales** (hecha el 6/12/2026) | Punto 1 (textos alternativos «null»), los títulos vacíos (5562 y 5602), los casos sueltos de `pendientes.md`, sección 7 (19899, 593, 18633) | Sí |
 | ✅ **C. Títulos y notas al pie** (hecha el 6 y el 7/12/2026) | `revisar_autor_en_titulo` (51), las ~40 notas al pie que no cierran (2435, 620, 34…) y las 11 firmas en el cuerpo (`firma_en_cuerpo`) | Conviene |
-| **D. Listados para Roxana** | Puntos 2 y 3 (`sin-asignar`, borradores, los 32 sin título) y las autorías dudosas: Claude arma las listas, Roxana decide, se aplica | Lo que esté resuelto |
+| **D. Listados para Roxana** | Puntos 2 y 3 (`sin-asignar`, borradores, los 32 sin título) y las autorías dudosas: Claude arma las listas, Roxana decide, se aplica | No: **pasa a después del lanzamiento, entera** (decidido por Mariano el 7/12/2026), incluido «Sin asignar» |
 | **E. Después del lanzamiento** | Las 44 direcciones numéricas (5/12/2026), `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
 
 **Fase C, en tres etapas (decidido por Mariano el 6/12/2026), una por jornada y en este orden:**
@@ -19,7 +19,7 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 2. ✅ **Hecha el 7/12/2026 (verificada en la real).** **Los 51 títulos con el autor adentro** (`revisar_autor_en_titulo`): revisar cada uno y, si corresponde, pasar el nombre a la bajada.
 3. ✅ **Hecha el 7/12/2026 (verificada en la real).** **Las ~40 notas al pie que no cierran** (resultaron 29 artículos) (entre otras, el 620 con el ancla al final de la nota, el 2435 con 59 marcas sin nota y el 34 con una primera nota «Notas:»): la más laboriosa, cada una puede tener un problema distinto.
 
-Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (solo lectura), como en la fase B; Mariano corrige desde el panel y Claude verifica en la base. La fase D (listas para Roxana) se puede preparar en paralelo.
+Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (solo lectura), como en la fase B; Mariano corrige desde el panel y Claude verifica en la base. La fase D (listas para Roxana) se hace después del lanzamiento (decidido por Mariano el 7/12/2026): ya en producción, Claude arma las listas desde un respaldo del servidor bajado a la Lenovo (no tiene acceso a la base del VPS) y Mariano corrige desde el panel del servidor.
 
 **Etapa 1, la lista (leída en la real el 6/12/2026).** Los 11 están publicados, sin borrador pendiente y con el aviso sin revisar. En cada uno: borrar la línea «Por …» del comienzo del cuerpo, dejar el autor correcto, «Publicar cambios» y marcar el aviso como revisado en «Revisión de la migración».
 
