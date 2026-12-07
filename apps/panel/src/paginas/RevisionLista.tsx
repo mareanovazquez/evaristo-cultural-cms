@@ -99,7 +99,7 @@ export function RevisionLista() {
       cambiarFila(a.id, (x) => ({ ...x, avisos: x.avisos.map((v) => (v.codigo === codigo ? { ...v, revisado, por: r.por, en: revisado ? new Date().toISOString() : null } : v)) }));
       setAviso(revisado ? "Marcamos el aviso como revisado." : "Volvió a quedar pendiente.");
     } catch (e) {
-      setError(falla(e, "No se pudo marcar el aviso."));
+      setError(falla(e, "No se pudo marcar el aviso. Recargá la pantalla y probá de nuevo."));
     }
   }
 
@@ -114,7 +114,7 @@ export function RevisionLista() {
       // Si se está mirando la cola de «Sin asignar», el artículo sale de ella.
       if (filtro === "sin-asignar") setRecarga((n) => n + 1);
     } catch (e) {
-      setError(falla(e, "No se pudo asignar la sección."));
+      setError(falla(e, "No se pudo asignar la sección. Recargá la pantalla y probá de nuevo."));
     }
   }
 
@@ -126,7 +126,7 @@ export function RevisionLista() {
       setAviso(`Eliminamos el borrador «${a.titulo}».`);
       setRecarga((n) => n + 1);
     } catch (e) {
-      setError(falla(e, "No se pudo eliminar el borrador."));
+      setError(falla(e, "No se pudo eliminar el borrador. Recargá la pantalla y probá de nuevo."));
     }
   }
 

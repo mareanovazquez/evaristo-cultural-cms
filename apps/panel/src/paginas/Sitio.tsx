@@ -93,7 +93,7 @@ export function Sitio() {
       <p className="ayuda">Lo que se ve en el sitio público. Los cambios aparecen apenas los guardás.</p>
 
       <form className="grupo" onSubmit={(e) => void guardar(e)} noValidate>
-        <h2 className="grupo-titulo">Topbar</h2>
+        <h2 className="grupo-titulo">Franja superior (topbar)</h2>
         <p className="ayuda">La franja que está arriba de todo en cada página del sitio.</p>
 
         <label className="interruptor">

@@ -154,7 +154,7 @@ export function crearRutasAdminImagenes(prisma: PrismaClient, opciones: Opciones
     async (req: Request, res: Response, next: NextFunction) => {
       try {
         if (!dirSubidas) {
-          res.status(503).json({ estado: "error", mensaje: "La subida de imágenes todavía no está configurada en este servidor." });
+          res.status(503).json({ estado: "error", mensaje: "Todavía no se pueden subir imágenes en este servidor. Avisale a quien administra el sitio." });
           return;
         }
         if (!req.file) {

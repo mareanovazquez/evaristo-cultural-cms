@@ -24,7 +24,7 @@ export function Revision() {
           sesionVencida();
           return;
         }
-        setError(e instanceof ErrorApi ? e.message : "No se pudo cargar el resumen.");
+        setError(e instanceof ErrorApi ? e.message : "No se pudo cargar el resumen. Recargá la pantalla y probá de nuevo.");
       });
     return () => control.abort();
   }, [sesionVencida]);

@@ -87,7 +87,7 @@ function Lista({ tipo }: { tipo: Tipo }) {
       const r = await pedirApi<Record<Tipo, Item[]>>(c.ruta);
       setItems(r[tipo]);
     } catch (e) {
-      setError(falla(e, `No se pudo cargar la lista de ${c.plural}.`));
+      setError(falla(e, `No se pudo cargar la lista de ${c.plural}. Recargá la pantalla y probá de nuevo.`));
     }
   }, [c.ruta, c.plural, tipo, falla]);
   useEffect(() => {
@@ -314,7 +314,7 @@ function FilaItem({
     let cancelado = false;
     pedirApi<VistaUnion>(`${c.ruta}/${item.id}/unir?destinoId=${destino}`)
       .then((v) => !cancelado && setVista(v))
-      .catch((e: unknown) => !cancelado && setErrorVista(falla(e, "No se pudo preparar la unión.")));
+      .catch((e: unknown) => !cancelado && setErrorVista(falla(e, "No se pudo preparar la unión. Recargá la pantalla y probá de nuevo.")));
     return () => {
       cancelado = true;
     };

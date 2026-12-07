@@ -149,7 +149,7 @@ try {
   assert.equal((await subir("a.png", Buffer.alloc(0))).estado, 400, "un archivo vacío");
   const sinCarpeta = await subir("a.png", png, "archivo", puertoSin);
   assert.equal(sinCarpeta.estado, 503, "sin carpeta de subidas configurada");
-  assert.match(sinCarpeta.json["mensaje"], /no está configurada/);
+  assert.match(sinCarpeta.json["mensaje"], /Todavía no se pueden subir imágenes/);
 
   // ---------- Archivos que no se aceptan ----------
   const svgR = await subir("dibujo.jpg", svg);

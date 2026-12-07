@@ -54,7 +54,7 @@ export function PublicarDialog({ articuloId, version, onPublicado, onCancelar, o
       })
       .catch((e: unknown) => {
         if (e instanceof DOMException && e.name === "AbortError") return;
-        setErrorCarga(e instanceof ErrorApi ? e.message : "No se pudo revisar el artículo.");
+        setErrorCarga(e instanceof ErrorApi ? e.message : "No se pudo revisar el artículo. Recargá la pantalla y probá de nuevo.");
       });
     return () => control.abort();
   }, [articuloId]);

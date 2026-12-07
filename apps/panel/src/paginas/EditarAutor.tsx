@@ -44,11 +44,11 @@ export function EditarAutor() {
       // «Mi ficha»: se busca cuál es y se abre su pantalla.
       pedirApi<{ id: number }>("/api/admin/autores/mia", { signal: control.signal })
         .then((r) => void navegar(`/autores/${r.id}`, { replace: true }))
-        .catch((e: unknown) => fallo(e, "No se pudo abrir tu ficha."));
+        .catch((e: unknown) => fallo(e, "No se pudo abrir tu ficha. Recargá la pantalla y probá de nuevo."));
     } else {
       pedirApi<{ autor: AutorFicha; puedeEditarTodo: boolean }>(`/api/admin/autores/${id ?? ""}`, { signal: control.signal })
         .then((r) => setCarga({ autor: r.autor, puedeEditarTodo: r.puedeEditarTodo }))
-        .catch((e: unknown) => fallo(e, "No se pudo cargar la ficha."));
+        .catch((e: unknown) => fallo(e, "No se pudo cargar la ficha. Recargá la pantalla y probá de nuevo."));
     }
     return () => control.abort();
   }, [id, lectura, sesionVencida, navegar]);
@@ -424,7 +424,7 @@ function Administracion({ autor, hayCambios }: { autor: AutorFicha; hayCambios: 
     try {
       setVista(await pedirApi<VistaPreviaUnion>(`/api/admin/autores/${autor.id}/unir?destinoId=${destinoId}`));
     } catch (e) {
-      fallo(e, "No se pudo preparar la unión.");
+      fallo(e, "No se pudo preparar la unión. Recargá la pantalla y probá de nuevo.");
     } finally {
       setOcupado(false);
     }
@@ -446,7 +446,7 @@ function Administracion({ autor, hayCambios }: { autor: AutorFicha; hayCambios: 
       await pedirApi(`/api/admin/autores/${autor.id}/unir`, { metodo: "POST", cuerpo: { destinoId: vista.elegido.id } });
       void navegar(`/autores/${vista.elegido.id}`);
     } catch (e) {
-      fallo(e, "No se pudo unir.");
+      fallo(e, "No se pudo unir. Recargá la pantalla y probá de nuevo.");
       setOcupado(false);
     }
   }
@@ -459,7 +459,7 @@ function Administracion({ autor, hayCambios }: { autor: AutorFicha; hayCambios: 
       await pedirApi(`/api/admin/autores/${autor.id}`, { metodo: "DELETE" });
       void navegar("/autores");
     } catch (e) {
-      fallo(e, "No se pudo eliminar.");
+      fallo(e, "No se pudo eliminar. Recargá la pantalla y probá de nuevo.");
       setOcupado(false);
     }
   }

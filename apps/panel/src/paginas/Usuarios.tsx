@@ -47,7 +47,7 @@ export function Usuarios() {
       setLista(r.usuarios);
       setError(null);
     } catch (e) {
-      setError(falla(e, "No se pudo cargar la lista de usuarios."));
+      setError(falla(e, "No se pudo cargar la lista de usuarios. Recargá la pantalla y probá de nuevo."));
     }
   }, [falla]);
 
@@ -188,7 +188,7 @@ function ElegirFicha({ obligatoria, valor, alCambiar, falla }: { obligatoria: bo
         })
         .catch((e: unknown) => {
           if (e instanceof DOMException && e.name === "AbortError") return;
-          setError(falla(e, "No se pudo buscar entre los autores."));
+          setError(falla(e, "No se pudo buscar entre los autores. Recargá la pantalla y probá de nuevo."));
         });
     }, 250);
     return () => {

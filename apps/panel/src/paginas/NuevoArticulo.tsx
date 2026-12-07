@@ -53,7 +53,7 @@ export function NuevoArticulo() {
         sesionVencida();
         return;
       }
-      setError(err instanceof ErrorApi ? err.message : "No se pudo crear el artículo.");
+      setError(err instanceof ErrorApi ? err.message : "No se pudo crear el artículo. Recargá la pantalla y probá de nuevo.");
       if (err instanceof ErrorApi) setProblemas(err.problemas);
       setCreando(false);
     }

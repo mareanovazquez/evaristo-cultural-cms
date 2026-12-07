@@ -174,8 +174,8 @@ try {
   assert.equal(slugOcupado.estado, 422);
   assert.match(problemasDe(slugOcupado), /Ya hay un artículo con esa dirección/);
   assert.equal((await publicar(a1.id, v1, { publicadoEn: "no es una fecha" })).estado, 422, "fecha inválida");
-  assert.match(problemasDe(await publicar(a1.id, v1, { publicadoEn: "1999-01-01T00:00:00.000Z" })), /demasiado antigua/);
-  assert.match(problemasDe(await publicar(a1.id, v1, { publicadoEn: new Date(Date.now() + 6 * 365 * DIA).toISOString() })), /demasiado lejana/);
+  assert.match(problemasDe(await publicar(a1.id, v1, { publicadoEn: "1999-01-01T00:00:00.000Z" })), /anterior al 1\/1\/2000/);
+  assert.match(problemasDe(await publicar(a1.id, v1, { publicadoEn: new Date(Date.now() + 6 * 365 * DIA).toISOString() })), /más de 5 años en el futuro/);
   assert.equal((await publicar(a1.id, v1, { campoDeMas: 1 })).estado, 422, "campos de más");
 
   // Versión vieja: conflicto, y no cambia nada

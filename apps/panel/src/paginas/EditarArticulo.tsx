@@ -97,7 +97,7 @@ export function EditarArticulo() {
           sesionVencida();
           return;
         }
-        setError(e instanceof ErrorApi ? e.message : "No se pudo abrir el artículo.");
+        setError(e instanceof ErrorApi ? e.message : "No se pudo abrir el artículo. Recargá la pantalla y probá de nuevo.");
       });
     return () => control.abort();
   }, [id, lectura, sesionVencida]);

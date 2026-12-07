@@ -84,7 +84,7 @@ export const protegerOrigen: RequestHandler = (req, res, next) => {
   const mismoSitio = req.headers["sec-fetch-site"];
   const host = req.headers.host;
   if (mismoSitio === "cross-site" || mismoSitio === "same-site") {
-    error(res, 403, "El pedido no viene de este sitio.");
+    error(res, 403, "No pudimos confirmar que esto venga del panel. Abrí el panel desde su dirección de siempre y probá de nuevo.");
     return;
   }
   if (origen !== undefined) {
@@ -95,7 +95,7 @@ export const protegerOrigen: RequestHandler = (req, res, next) => {
       /* Origin inválido */
     }
     if (!hostOrigen || hostOrigen !== host) {
-      error(res, 403, "El pedido no viene de este sitio.");
+      error(res, 403, "No pudimos confirmar que esto venga del panel. Abrí el panel desde su dirección de siempre y probá de nuevo.");
       return;
     }
   }

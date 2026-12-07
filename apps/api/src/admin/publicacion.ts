@@ -181,8 +181,8 @@ export function crearRutasAdminPublicacion(prisma: PrismaClient): express.Router
 
       const ahora = new Date();
       const publicadoEn = cuerpo.data.publicadoEn === undefined ? (a.publicadoEn ?? ahora) : cuerpo.data.publicadoEn === null ? ahora : new Date(cuerpo.data.publicadoEn);
-      if (publicadoEn < MIN_FECHA) problemas.push("La fecha de publicación es demasiado antigua.");
-      if (publicadoEn.getTime() > ahora.getTime() + 5 * 365 * 24 * 3600 * 1000) problemas.push("La fecha de publicación es demasiado lejana.");
+      if (publicadoEn < MIN_FECHA) problemas.push("La fecha de publicación no puede ser anterior al 1/1/2000.");
+      if (publicadoEn.getTime() > ahora.getTime() + 5 * 365 * 24 * 3600 * 1000) problemas.push("La fecha de publicación no puede estar a más de 5 años en el futuro.");
 
       const ruta = rutaArticulo({ slug, publicadoEn });
       if (problemas.length === 0) {

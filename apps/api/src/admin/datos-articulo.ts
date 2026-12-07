@@ -15,8 +15,8 @@ const esDocumento = (v: unknown): v is JSONNode => {
 };
 
 export const CuerpoSchema = z
-  .custom<JSONNode>(esDocumento, "El texto del artículo no tiene el formato esperado.")
-  .refine((v) => JSON.stringify(v).length <= MAX_CUERPO_BYTES, "El texto del artículo es demasiado largo.");
+  .custom<JSONNode>(esDocumento, "Hay algo en el texto que no tiene el formato esperado. Probá deshacer lo último que agregaste o pegaste.")
+  .refine((v) => JSON.stringify(v).length <= MAX_CUERPO_BYTES, "El texto del artículo es demasiado largo para guardarlo. Si es muy extenso, dividilo en dos partes.");
 
 export const SlugSchema = z
   .string()
