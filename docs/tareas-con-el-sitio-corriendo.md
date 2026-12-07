@@ -15,11 +15,31 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 | **E. Después del lanzamiento** | Las 44 direcciones numéricas (5/12/2026), `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
 
 **Fase C, en tres etapas (decidido por Mariano el 6/12/2026), una por jornada y en este orden:**
-1. **Las 11 firmas en el cuerpo** (`firma_en_cuerpo`): 4435 (con el cargo), 4649 (coautor Darío Durban, que WordPress no tiene) y 9 de cuentas de revistaseda donde la firma es el autor real (4640, 4642, 4644, 4645, 4647, 4650, 4657, 5339 y 5377): quitar la línea «Por …» y, si corresponde, cargar el autor correcto. Detalle en `pendientes.md`, sección 7. Es la más rápida.
+1. ✅ **Hecha el 6/12/2026 (verificada en la real).** **Las 11 firmas en el cuerpo** (`firma_en_cuerpo`): 4435 (con el cargo), 4649 (coautor Darío Durban, que WordPress no tiene) y 9 de cuentas de revistaseda donde la firma es el autor real (4640, 4642, 4644, 4645, 4647, 4650, 4657, 5339 y 5377): quitar la línea «Por …» y, si corresponde, cargar el autor correcto. Detalle en `pendientes.md`, sección 7. Es la más rápida.
 2. **Los 51 títulos con el autor adentro** (`revisar_autor_en_titulo`): revisar cada uno y, si corresponde, pasar el nombre a la bajada.
 3. **Las ~40 notas al pie que no cierran** (entre otras, el 620 con el ancla al final de la nota, el 2435 con 59 marcas sin nota y el 34 con una primera nota «Notas:»): la más laboriosa, cada una puede tener un problema distinto.
 
 Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (solo lectura), como en la fase B; Mariano corrige desde el panel y Claude verifica en la base. La fase D (listas para Roxana) se puede preparar en paralelo.
+
+**Etapa 1, la lista (leída en la real el 6/12/2026).** Los 11 están publicados, sin borrador pendiente y con el aviso sin revisar. En cada uno: borrar la línea «Por …» del comienzo del cuerpo, dejar el autor correcto, «Publicar cambios» y marcar el aviso como revisado en «Revisión de la migración».
+
+| Id (CMS) | wpId | Título | Autor hoy | Firma | Qué hacer con el autor |
+|---|---|---|---|---|---|
+| 651 | 4435 | La paz debe ser construida sobre bases sólidas… | Tzipi Livni (#217) | «Por Tzipi Livni, Canciller israelí» | Ya está bien: solo quitar la firma |
+| 690 | 4649 | Mara, Señor de las Pesadillas | Martin Lo Coco (#48) | «Por Martín Lo Coco y Darío Durban» | Sumar como coautor a **Dario Seb Durban (#42)**: es él (confirmado por Mariano el 6/12/2026) |
+| 688 | 4647 | Kao: El rostro | revistaseda (#51) | «Por Michitaro Tada» | Cambiar a Michitaro Tada (#223, ya existe) |
+| 681 | 4640 | Tres poemas | revistaseda (#51) | «Por Miyazawa Kenji.» | Crear el autor y cambiarlo |
+| 683 | 4642 | Viaje a Oriente (1871-1874)… | revistaseda (#51) | «Por Abel Alexander» | Crear y cambiar |
+| 685 | 4644 | Auge y caida de Masyumi… | revistaseda (#51) | «Por Javier Gil Pérez» | Crear y cambiar |
+| 686 | 4645 | Chile-Asia: Es tiempo de iniciar un diálogo intercultural | revistaseda (#51) | «Por Claudio Coloma» | Crear y cambiar |
+| 691 | 4650 | En busca de un Dharma puro… | revistaseda (#51) | «Por Agustín Lopez Huete.» | Crear y cambiar |
+| 695 | 4657 | Alocución en recuerdo de Isaac Rabin | revistaseda (#51) | «Por David Grossman.» | Crear y cambiar |
+| 754 | 5339 | En el reino de las paradojas | revistaseda (#51) | «Por Diego Oscar Ramos» | Crear y cambiar |
+| 758 | 5377 | Facundo | revistaseda (#51) | «Por Domingo F. Sarmiento» | Crear y cambiar |
+
+101 (wpId 620) y 684 (wpId 4643) no entran: su aviso es `firma_en_cuerpo_quitada` (solo informa que la migración ya quitó la firma) y no hay nada que hacer.
+
+**Resultado (verificado en la real el 6/12/2026):** en los 11 no queda la firma (ni en el cuerpo ni en el texto del buscador), están publicados sin cambios pendientes, el aviso está revisado y el autor es el de la tabla. Se crearon 8 autores (Miyazawa Kenji, Abel Alexander, Javier Gil Pérez, Claudio Coloma, Agustín Lopez Huete, David Grossman, Diego Oscar Ramos y Domingo F. Sarmiento); «Lopez» queda sin tilde, como en la firma, salvo que la directora pida corregirlo. Un duplicado de Lopez Huete que se creó sin querer ya se borró. revistaseda queda con 9 artículos.
 
 **Fase A, paso a paso:**
 1. ✅ Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`. Primer respaldo de las jornadas: `evaristo_cms-jornada-correcciones-2026-12-06T0151Z.sql` (5/12/2026, 64 MB, 18 tablas, completo). Los siguientes, con el mismo nombre y su fecha.
