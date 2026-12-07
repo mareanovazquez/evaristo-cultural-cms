@@ -108,6 +108,47 @@ Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (s
 
 *Fuera de esta etapa:* el 2702 (borrador, duplicado del 2708) lo eliminó Mariano el 7/12/2026 (comprobado en la real); el 2708 queda publicado. Su dirección viene de WordPress con una errata (`martcelo-figueras-…`): si se quiere, se corrige en la fase E, junto con las direcciones numéricas. El 114, el 2705 y el 2706 están en «Sin asignar» (también fase D), pero el título se puede corregir ya.
 
+**Etapa 3, la lista (leída en la real el 7/12/2026, comparada con `wordpress.sql` del 31/10).** Son 29 artículos con avisos de notas (`marca_sin_nota` 17, `nota_sin_marca` 9, `nota_vacia` 2, `notas_texto_plano_ambiguas` 7; los «~40» contaban avisos, no artículos). Los 29 están publicados, sin borrador pendiente y con el aviso sin revisar. El 34 ya no tiene aviso: lo arregló la migración (`nota_en_parrafo_siguiente`). En cada uno: hacer lo de su grupo, «Publicar cambios» y marcar los avisos como revisados en «Revisión de la migración». Las propuestas son de Claude; las decide Mariano. El sitio numera las notas convertidas 1, 2, 3… en orden, así que en los mixtos conviene convertir todas.
+
+*Grupo 1. Nada que corregir (las notas están completas; el aviso salió por anclas raras de Word, o la marca apuntaba a un archivo local que nunca se subió y no se ve):* 91, 92, 94, 95, 636, 681, 738, 739 y 2138. Solo marcar el aviso como revisado.
+
+*Grupo 2. Marcas «[n]» sin nota (tampoco la tenía WordPress):* propuesta, borrar la marca.
+
+| Id | wpId | Dónde |
+|---|---|---|
+| 580 | 3785 | «…you just didn't know me”[1].» |
+| 627 | 4245 | «…en el Malba[1]» (primer párrafo) |
+| 717 | 5005 | «…La Habana elegante 2004)[1]:» |
+| 749 | 5309 | «Muladeva era un rajput[1].» |
+| 774 | 5602 | [1] a [6] (párrafos 4, 5, 13 y 15) |
+| 311 | 1543 | [1] a [4] y [6] a [8] (la 5 sí está convertida) |
+| 595 | 3918 | [15] a [25] (desde «VI – INODORO PEREYRA [15]») y el título «NOTAS» vacío del final (las 1 a 14 están convertidas) |
+
+*Grupo 3. Mixtos o chicos: la marca «[n]» en el texto y su nota como texto al final:* convertir con el botón «Nota al pie» (poner el cursor donde está la marca, borrarla, insertar la nota y pegar su texto) y borrar la línea de la lista del final.
+
+| Id | wpId | Notas a convertir |
+|---|---|---|
+| 93 | 4265 | [2] a [5] (el texto de las cuatro está junto en el último párrafo) |
+| 101 | 620 | [3], [4], [5] y [10] (el resto ya está convertido) |
+| 674 | 4620 | [2] «El rey sapo» y [3] «El yerno piadoso» |
+| 755 | 5353 | [5] y [6] |
+| 393 | 2318 | [1] («Martínez Estrada, en el Qué es esto[1]»); la [2] (sobre Léon Bloy) no tiene marca, tampoco en WordPress: dejarla al final o ubicarla |
+| 574 | 3733 | La única nota (Wikipedia, «Masacre de Puerto Montt»): la marca se perdió; va después de «Pampa Irigoin» |
+
+*Grupo 4. Todas las notas como texto, con la lista al final (se leen bien, igual que en WordPress):*
+
+| Id | wpId | Notas |
+|---|---|---|
+| 404 | 2423 | ~100 (Walsh, 2ª parte; la numeración sigue entre las partes) |
+| 405 | 2435 | ~60, de [180] a [239] (Walsh, 3ª parte) |
+| 773 | 5592 | 69 |
+| 767 | 5562 | 36 (el cuerpo son 4 párrafos y después las notas) |
+| 780 | 5680 | 31 |
+| 685 | 4644 | 29 (la lista del final, «NOTAS AL PIE», está numerada sin corchetes: «1ABDILLAH (1997)») |
+| 2663 | 21950 | 1: una aclaración general al final, sin marca en el texto |
+
+**Decidido por Mariano (7/12/2026):** los 7 del grupo 4 quedan como texto, como en WordPress (solo se marca el aviso como revisado).
+
 **Fase A, paso a paso:**
 1. ✅ Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`. Primer respaldo de las jornadas: `evaristo_cms-jornada-correcciones-2026-12-06T0151Z.sql` (5/12/2026, 64 MB, 18 tablas, completo). Los siguientes, con el mismo nombre y su fecha. Después de las etapas 1 y 2 de la fase C: `evaristo_cms-jornada-correcciones-2026-12-07T0310Z.sql` (7/12/2026, 18 tablas, completo), con una copia en el pendrive de Mariano (`E:\evaristo-respaldos\2026-12-07T0310Z\`, verificada con el hash, junto con `real\subidas`: 2 archivos).
 2. ✅ Carpetas de imágenes (5/12/2026): están en `.env.real` (fuera de git, sin claves), que `npm run dev:real` superpone al `.env`, así el desarrollo contra `_dev` sigue con las suyas. `MEDIA_DIR` = `CMS-EVARISTO(ASSETS)\wordpress-2026-10-31\originales`; `MEDIA_DIR_SUBIDAS` = `CMS-EVARISTO(ASSETS)\real\subidas` (va al VPS como `/srv/evaristo/datos/subidas`); `MEDIA_DIR_VARIANTES` = `CMS-EVARISTO(ASSETS)\real\variantes` (caché, se puede borrar).
