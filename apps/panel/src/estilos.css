@@ -446,7 +446,8 @@ a.boton-icono:hover { color: var(--texto); }
 .interruptor input:checked + .interruptor-pista::after { transform: translateX(20px); }
 .interruptor input:focus-visible + .interruptor-pista { outline: 2px solid var(--acento); outline-offset: 2px; }
 .vista-titulo { font-size: 0.9rem; margin: 1.25rem 0 0.4rem; }
-.vista-topbar { background: var(--texto); color: #fff; text-align: center; font-size: 14px; font-weight: 500; padding: 10px 1rem; border-radius: var(--radio); overflow-wrap: anywhere; }
+/* Los colores del topbar del sitio (accent-500 y texto negro, decisiones de diseño del 7/11/2026). */
+.vista-topbar { background: #67beb0; color: #231f20; text-align: center; font-size: 14px; font-weight: 500; padding: 10px 1rem; border-radius: var(--radio); overflow-wrap: anywhere; }
 .vista-topbar-enlace { text-decoration: underline; text-underline-offset: 3px; }
 .vista-topbar-vacio { margin: 0; padding: 10px 1rem; border: 1px dashed var(--borde-fuerte); border-radius: var(--radio); color: var(--texto-suave); font-size: 0.9rem; text-align: center; }
 .pantalla .vista-topbar, .pantalla .vista-topbar-vacio { margin-bottom: 1.25rem; }
