@@ -146,10 +146,38 @@ a.titulo-articulo:hover { color: var(--acento); text-decoration: underline; }
 .acciones-fila .boton { min-height: 36px; padding: 0 0.6rem; }
 .par-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .imagen-miniatura { display: block; max-width: 100%; max-height: 12rem; margin-bottom: 0.75rem; border: 1px solid var(--borde); border-radius: var(--radio); }
-.barra-guardar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 0.75rem 0; background: var(--fondo); border-top: 1px solid var(--borde); z-index: 5; }
+/* Barra de guardar y publicar: una franja oscura, centrada, que flota sobre la pantalla de edición para que no se confunda con el formulario.
+   Adentro los colores se aclaran (texto, puntos del estado y botones con borde) para leerse sobre el fondo oscuro. */
+.barra-guardar { position: sticky; bottom: 0.75rem; display: flex; align-items: center; gap: 1rem; width: 75%; margin: 1.5rem auto 0; padding: 0.75rem 1rem; background: var(--texto); color: #f4f4f2; border-radius: 8px; box-shadow: 0 6px 20px rgba(29, 29, 27, 0.3); z-index: 5; }
+.barra-guardar .estado-guardado { color: #d6d6d2; }
+.barra-guardar .estado-guardado::before { background: #9a9a96; }
+.barra-guardar .estado-guardado[data-estado="sucio"] { color: #f2c46b; }
+.barra-guardar .estado-guardado[data-estado="sucio"]::before, .barra-guardar .estado-guardado[data-estado="guardando"]::before { background: #f2c46b; }
+.barra-guardar .estado-guardado[data-estado="ok"]::before { background: #6fd197; }
+.barra-guardar .estado-guardado[data-estado="falla"] { color: #f4a39c; }
+.barra-guardar .estado-guardado[data-estado="falla"]::before { background: #f4a39c; }
+.barra-guardar .boton-primario { border-color: #8db6e0; }
+.barra-guardar .boton-secundario { background: transparent; color: #a9cbee; border-color: #a9cbee; }
+.barra-guardar .boton-secundario:hover:not(:disabled) { background: rgba(169, 203, 238, 0.14); color: #fff; }
+.barra-guardar .boton-peligro-borde { background: transparent; color: #f4a39c; border-color: #f4a39c; }
+.barra-guardar .boton-peligro-borde:hover:not(:disabled) { background: rgba(244, 163, 156, 0.14); color: #fff; }
+.barra-guardar .programado-fecha { color: #f2c46b; }
 .barra-publicacion { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
 .programado-fecha { font-size: 0.9rem; color: var(--alerta); font-weight: 600; }
-.estado-guardado { color: var(--texto-suave); font-size: 0.9rem; }
+/* El estado lleva un punto de color: ámbar con cambios sin guardar, verde guardado, rojo si falló */
+.estado-guardado { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--texto-suave); font-size: 0.9rem; }
+.estado-guardado::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--borde-fuerte); }
+.estado-guardado[data-estado="sucio"] { color: var(--alerta); font-weight: 600; }
+.estado-guardado[data-estado="sucio"]::before, .estado-guardado[data-estado="guardando"]::before { background: var(--alerta); }
+.estado-guardado[data-estado="ok"]::before { background: var(--ok); }
+.estado-guardado[data-estado="falla"] { color: var(--peligro); font-weight: 600; }
+.estado-guardado[data-estado="falla"]::before { background: var(--peligro); }
+/* Botón con borde y texto del acento: más que «suave», menos que el primario (Guardar sin cambios pendientes) */
+.boton-secundario { background: var(--superficie); color: var(--acento); border-color: var(--acento); }
+.boton-secundario:hover:not(:disabled) { background: #e3ecf5; color: var(--acento-oscuro); }
+/* Acción que saca algo del sitio (Despublicar): roja, pero solo con borde, para no competir con Publicar */
+.boton-peligro-borde { background: var(--superficie); color: var(--peligro); border-color: var(--peligro); }
+.boton-peligro-borde:hover:not(:disabled) { background: var(--peligro-fondo); }
 
 /* Celular y pantallas táctiles: botones más grandes y barra de herramientas que no se queda fija ocupando media pantalla */
 @media (pointer: coarse) {
@@ -159,7 +187,7 @@ a.titulo-articulo:hover { color: var(--acento); text-decoration: underline; }
 @media (max-width: 40rem) {
   .toolbar-container { position: static; }
   .toolbar-group { padding-right: 0; border-right: 0; }
-  .barra-guardar { flex-wrap: wrap; }
+  .barra-guardar { flex-wrap: wrap; width: 100%; }
   .modal-footer-right { width: 100%; justify-content: flex-end; }
 }
 .vista-previa { display: block; width: 100%; height: 70vh; min-height: 24rem; border: 1px solid var(--borde-fuerte); border-radius: var(--radio); background: #fff; }

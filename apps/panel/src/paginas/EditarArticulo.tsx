@@ -788,7 +788,7 @@ function Formulario({ articulo, catalogos: catalogosBase, recargar, exito: exito
       <div className="barra-guardar">
         <button
           type="button"
-          className="boton boton-suave"
+          className={`boton ${sucio && !guardando ? "boton-primario" : "boton-secundario"}`}
           disabled={guardando || conflicto || descartando || accionando}
           onClick={() => {
             rechazadoEn.current = -1;
@@ -797,12 +797,16 @@ function Formulario({ articulo, catalogos: catalogosBase, recargar, exito: exito
         >
           {guardando ? "Guardando…" : "Guardar"}
         </button>
-        <span className="estado-guardado" role="status">
+        <span
+          className="estado-guardado"
+          role="status"
+          data-estado={guardando ? "guardando" : falla ? "falla" : sucio ? "sucio" : guardadoA ? "ok" : "nada"}
+        >
           {textoEstado}
         </span>
         <span className="barra-publicacion">
           {estado !== "BORRADOR" && (
-            <button type="button" className="boton boton-suave" disabled={conflicto || descartando || accionando} onClick={() => void despublicar()}>
+            <button type="button" className="boton boton-peligro-borde" disabled={conflicto || descartando || accionando} onClick={() => void despublicar()}>
               {estado === "PROGRAMADO" ? "Cancelar programación" : "Despublicar"}
             </button>
           )}

@@ -374,7 +374,7 @@ function Formulario({ carga, recargar }: { carga: Carga; recargar: () => void })
         <button type="button" className="boton boton-primario" disabled={guardando || conflicto || !hayCambios} onClick={() => void guardar()}>
           {guardando ? "Guardando…" : "Guardar"}
         </button>
-        <span className="estado-guardado" role="status">
+        <span className="estado-guardado" role="status" data-estado={guardando ? "guardando" : hayCambios ? "sucio" : "ok"}>
           {guardando ? "Guardando…" : hayCambios ? "Hay cambios sin guardar." : "Todo guardado."}
         </span>
       </div>
