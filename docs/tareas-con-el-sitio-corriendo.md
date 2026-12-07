@@ -16,7 +16,7 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 
 **Fase C, en tres etapas (decidido por Mariano el 6/12/2026), una por jornada y en este orden:**
 1. ✅ **Hecha el 6/12/2026 (verificada en la real).** **Las 11 firmas en el cuerpo** (`firma_en_cuerpo`): 4435 (con el cargo), 4649 (coautor Darío Durban, que WordPress no tiene) y 9 de cuentas de revistaseda donde la firma es el autor real (4640, 4642, 4644, 4645, 4647, 4650, 4657, 5339 y 5377): quitar la línea «Por …» y, si corresponde, cargar el autor correcto. Detalle en `pendientes.md`, sección 7. Es la más rápida.
-2. **Los 51 títulos con el autor adentro** (`revisar_autor_en_titulo`): revisar cada uno y, si corresponde, pasar el nombre a la bajada.
+2. ✅ **Hecha el 7/12/2026 (verificada en la real).** **Los 51 títulos con el autor adentro** (`revisar_autor_en_titulo`): revisar cada uno y, si corresponde, pasar el nombre a la bajada.
 3. **Las ~40 notas al pie que no cierran** (entre otras, el 620 con el ancla al final de la nota, el 2435 con 59 marcas sin nota y el 34 con una primera nota «Notas:»): la más laboriosa, cada una puede tener un problema distinto.
 
 Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (solo lectura), como en la fase B; Mariano corrige desde el panel y Claude verifica en la base. La fase D (listas para Roxana) se puede preparar en paralelo.
@@ -40,6 +40,73 @@ Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (s
 101 (wpId 620) y 684 (wpId 4643) no entran: su aviso es `firma_en_cuerpo_quitada` (solo informa que la migración ya quitó la firma) y no hay nada que hacer.
 
 **Resultado (verificado en la real el 6/12/2026):** en los 11 no queda la firma (ni en el cuerpo ni en el texto del buscador), están publicados sin cambios pendientes, el aviso está revisado y el autor es el de la tabla. Se crearon 8 autores (Miyazawa Kenji, Abel Alexander, Javier Gil Pérez, Claudio Coloma, Agustín Lopez Huete, David Grossman, Diego Oscar Ramos y Domingo F. Sarmiento); «Lopez» queda sin tilde, como en la firma, salvo que la directora pida corregirlo. Un duplicado de Lopez Huete que se creó sin querer ya se borró. revistaseda queda con 9 artículos.
+
+**Etapa 2, la lista (leída en la real el 6/12/2026).** Son 52 con el aviso `revisar_autor_en_titulo` (no 51: el 2702 es un borrador duplicado del 2708). Ninguno tiene borrador pendiente ni el aviso revisado. Todos tienen la forma «A | B» y ninguno tiene bajada. En cada uno: corregir título y bajada, «Publicar cambios» y marcar el aviso como revisado en «Revisión de la migración». Las propuestas de abajo son de Claude; las decide Mariano.
+
+*Grupo 1. El nombre va a la derecha y es el autor del artículo (ya figura en la firma):* el título pasa a ser la parte izquierda.
+
+| Id | Hoy | Propuesta |
+|---|---|---|
+| 199 | Gotas de lluvia \| Yasunari Kawabata | «Gotas de lluvia» |
+| 202 | Simón el mago \| Por Danilo Kiš | «Simón el mago» |
+| 619 | El novelista en el mundo de hoy \| Conversación entre Kazuo Ishiguro y Kenzaburo Oé | «El novelista en el mundo de hoy», bajada «Conversación entre Kazuo Ishiguro y Kenzaburo Oé» |
+| 621 | El bar de la estación \| Alicia Carosio | «El bar de la estación» |
+| 1175 | La madre, el hijo y la muerte \| Nicolás Arispe | «La madre, el hijo y la muerte» |
+| 1263 | A Criança em ruínas \| Selección de poesías de José Luís Peixoto | «A Criança em ruínas», bajada «Selección de poesías» |
+| 1974 | Inventario \| Mario Benedetti | «Inventario» |
+| 2133 | El caso clara Beter \| César Tiempo | «El caso Clara Beter» (con mayúscula) |
+| 2637 | La más linda del baile \| Leonardo Oyola | «La más linda del baile» |
+
+*Grupo 2. El nombre va a la derecha y no es el autor del artículo:* 1878 «Leonardo y Maquiavelo \| Patrick Boucheron» (de Luis Adrian Vives, sobre el libro de Boucheron) → «Leonardo y Maquiavelo», bajada «Un ensayo de Patrick Boucheron» (lo que puso Mariano el 6/12/2026).
+
+**Decidido por Mariano (6/12/2026) para el grupo 4:** la bajada lleva solo el nombre; cuando Roxana los vea (fase D) se ajustan, por ejemplo con el tipo de obra («Una novela de …»).
+
+*Grupo 3. El nombre va a la izquierda y es el autor del artículo:*
+
+| Id | Hoy | Propuesta |
+|---|---|---|
+| 357 | Marcelo Figueras \| 2º Encuentro Internacional de Literatura Fantástica | «2º Encuentro Internacional de Literatura Fantástica» |
+| 1364 | Carlos Gardini 1948-2017 \| Primera línea | «Primera línea», bajada «Carlos Gardini (1948-2017)» |
+| 1415 | Etgar Keret en la Feria del libro \| Viernes 28 18hs Zona Futuro | «Etgar Keret en la Feria del libro», bajada «Viernes 28, 18 h, Zona Futuro» |
+
+*Grupo 4. El nombre va a la izquierda y es de quien trata el artículo (el reseñado, el entrevistado, el músico):* el título pasa a ser la parte derecha y el nombre va a la bajada.
+
+| Id | Título propuesto | Bajada propuesta |
+|---|---|---|
+| 114 | La flor del diente de León | Federico Racca |
+| 506 | El hombre que prefería hacer preguntas | James Salter |
+| 633 | Globalización e hibridación cultural | Mark Ravina |
+| 860 | Haciendo todo el tiempo, sin parar | Javier Barilaro |
+| 878 | Arquitectura de un color | Yukio Mishima |
+| 972 | Desnuda y a los gritos | Gabriela Wiener |
+| 1024 | Las mejores pesadillas | Salvador Sanz |
+| 1295 | La tilinga de barrio norte | María Angélica Bosco (con tilde) |
+| 2098 | Lectura y Traducción en América Latina | Abdellatif Laâbi |
+| 2379 | Virgin Blues | Akiyuki Nosaka |
+| 2384 | Band Wagon (1975) | Shigeru Suzuki |
+| 2429 | Escuché antes esa canción... | Harry James |
+| 2553 | Nacionalismo económico en el pensamiento latinoamericano de los años 30 (con mayúscula) | Ricardo Rojas |
+| 2640 | California dreamin´ | José Feliciano |
+| 2693 | Del otro lado | Damián Kepel |
+| 2696 | Como la noche adentro de los ojos | Daniel Lipara |
+| 2697 | Mientras vivas | Alejandro Hosne |
+| 2704 | Cosmópolis, retratos de Nueva York (con mayúscula) | Fabián Soberón |
+| 2705 | La leyenda del santo volador | Marcelo Rubio |
+| 2706 | Perros de tribunales | Daniela Rafael |
+| 2708 | Todos los demonios están aquí | Marcelo Figueras |
+| 2709 | ¿Para qué necesitamos las obras maestras? | Ricardo Ibarlucía |
+| 2722 | La tierra de la gran promesa | Juan Villoro |
+| 2723 | El desencanto | Roxana Artal |
+| 2735 | Hotel Acapulco | Diego Meret |
+| 2736 | El llovedor | Marcelo Rubio |
+
+*Grupo 5. La otra parte sola no se sostiene como título:* dejarlos como están (marcar el aviso como revisado) o escribirles un título nuevo. Son 108 «Mercedes Roffé \| Poesía», 1328 «Selección de poesías \| Sacha Amaral», 912 y 949 «Jóse José \| 2ª Entrega» y «\| 3a Entrega» (además, «Jóse» parece errata de «José»), 1294 «John Berger \| 90 años siempre bienvenidos», 1780 «Hebe Uhart \| 1936-2018», 1978 «Peter Handke \| Nobel 2019», 2057 «Guillermo Arriaga \| Premio Alfaguara de Novela 2020», 2316 «Diego Maradona \| 1960 - 2020», 2409 «Roberto Carlos \| Los años ´60», 2716 «Martín Sancia Kawamichi \| U» y 2727 «Damián Vives \| In memoriam».
+
+**Decidido por Mariano (7/12/2026):** los 12 del grupo 5 quedan como están (solo se marca el aviso como revisado), salvo el 2409, que quedó «Los años ´60» con bajada «Roberto Carlos».
+
+**Resultado (verificado en la real el 7/12/2026):** los 51 están publicados, sin cambios pendientes y con el aviso revisado; ninguno tiene la barra en el título salvo los 11 del grupo 5 que quedan como estaban. Mariano escribió bajadas propias en el 1415 («El próximo viernes 28, a las 18, el autor está en la Zona Futuro»), el 2723 («Libro de poesía de Roxana Artal») y el 1878, y el 1974 quedó «Inventario Uno».
+
+*Fuera de esta etapa:* el 2702 (borrador, duplicado del 2708) lo eliminó Mariano el 7/12/2026 (comprobado en la real); el 2708 queda publicado. Su dirección viene de WordPress con una errata (`martcelo-figueras-…`): si se quiere, se corrige en la fase E, junto con las direcciones numéricas. El 114, el 2705 y el 2706 están en «Sin asignar» (también fase D), pero el título se puede corregir ya.
 
 **Fase A, paso a paso:**
 1. ✅ Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`. Primer respaldo de las jornadas: `evaristo_cms-jornada-correcciones-2026-12-06T0151Z.sql` (5/12/2026, 64 MB, 18 tablas, completo). Los siguientes, con el mismo nombre y su fecha.
