@@ -10,14 +10,14 @@ Creado el 7/11/2026. Son ajustes que Mariano decidió hacer **a mano, desde el p
 |---|---|---|
 | **A. Preparación** | Respaldo, carpetas de imágenes de la real, primer administrador y una edición de prueba (abajo) | Sí |
 | ✅ **B. Arreglos puntuales** (hecha el 6/12/2026) | Punto 1 (textos alternativos «null»), los títulos vacíos (5562 y 5602), los casos sueltos de `pendientes.md`, sección 7 (19899, 593, 18633) | Sí |
-| **C. Títulos y notas al pie** | `revisar_autor_en_titulo` (51), las ~40 notas al pie que no cierran (2435, 620, 34…) y las 11 firmas en el cuerpo (`firma_en_cuerpo`) | Conviene |
+| ✅ **C. Títulos y notas al pie** (hecha el 6 y el 7/12/2026) | `revisar_autor_en_titulo` (51), las ~40 notas al pie que no cierran (2435, 620, 34…) y las 11 firmas en el cuerpo (`firma_en_cuerpo`) | Conviene |
 | **D. Listados para Roxana** | Puntos 2 y 3 (`sin-asignar`, borradores, los 32 sin título) y las autorías dudosas: Claude arma las listas, Roxana decide, se aplica | Lo que esté resuelto |
 | **E. Después del lanzamiento** | Las 44 direcciones numéricas (5/12/2026), `palabra_ambigua` (361) y `palabra_desconocida` (66) en títulos (decidido por Mariano el 5/12/2026), los ~1.037 de Textos, los 2.431 textos alternativos pendientes, las ~369 fichas técnicas y las bios | No |
 
 **Fase C, en tres etapas (decidido por Mariano el 6/12/2026), una por jornada y en este orden:**
 1. ✅ **Hecha el 6/12/2026 (verificada en la real).** **Las 11 firmas en el cuerpo** (`firma_en_cuerpo`): 4435 (con el cargo), 4649 (coautor Darío Durban, que WordPress no tiene) y 9 de cuentas de revistaseda donde la firma es el autor real (4640, 4642, 4644, 4645, 4647, 4650, 4657, 5339 y 5377): quitar la línea «Por …» y, si corresponde, cargar el autor correcto. Detalle en `pendientes.md`, sección 7. Es la más rápida.
 2. ✅ **Hecha el 7/12/2026 (verificada en la real).** **Los 51 títulos con el autor adentro** (`revisar_autor_en_titulo`): revisar cada uno y, si corresponde, pasar el nombre a la bajada.
-3. **Las ~40 notas al pie que no cierran** (entre otras, el 620 con el ancla al final de la nota, el 2435 con 59 marcas sin nota y el 34 con una primera nota «Notas:»): la más laboriosa, cada una puede tener un problema distinto.
+3. ✅ **Hecha el 7/12/2026 (verificada en la real).** **Las ~40 notas al pie que no cierran** (resultaron 29 artículos) (entre otras, el 620 con el ancla al final de la nota, el 2435 con 59 marcas sin nota y el 34 con una primera nota «Notas:»): la más laboriosa, cada una puede tener un problema distinto.
 
 Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (solo lectura), como en la fase B; Mariano corrige desde el panel y Claude verifica en la base. La fase D (listas para Roxana) se puede preparar en paralelo.
 
@@ -148,6 +148,10 @@ Antes de cada etapa, Claude arma la lista con los ids del CMS leyendo la real (s
 | 2663 | 21950 | 1: una aclaración general al final, sin marca en el texto |
 
 **Decidido por Mariano (7/12/2026):** los 7 del grupo 4 quedan como texto, como en WordPress (solo se marca el aviso como revisado).
+
+**Resultado (verificado en la real el 7/12/2026):** los 29 están publicados, sin cambios pendientes, sin notas vacías y con los avisos de notas revisados; fuera de los 6 que quedan como texto, ninguno tiene marcas «[n]» sueltas en el cuerpo. Grupo 2: marcas sin nota borradas (en el 595, también el título «NOTAS» vacío). Grupo 3: el 93 quedó con 17 notas, el 101 con 53, el 674 con 3, el 755 con 22, el 393 y el 574 con 1. El 405 tenía un borrador que solo agregaba la alineación a la izquierda (texto idéntico) y se publicó: en el sitio no cambia nada.
+
+*A confirmar por Mariano:* en el 2663 se borró la aclaración del final («En el texto: los versos en cursiva corresponden a las citas del libro de Miguel Espejo…») y en el 393 la nota 2 (la de Léon Bloy), que no tenía marca; si fue sin querer, se reescriben desde el panel (el texto está en `wordpress.sql`). *Opcional:* en el 101, seis notas al pie empiezan con el número viejo entre corchetes ([2], [7], [8], [9], [11] y [12], «[2] Charles A. Kupchan…»), como vinieron de la migración; se le puede borrar ese número a cada una. El 93, el 393, el 574 y el 2663 terminan con un párrafo vacío (no se ve).
 
 **Fase A, paso a paso:**
 1. ✅ Comprobar el 3308 (`Test-NetConnection 127.0.0.1 -Port 3308`) y respaldar la real con `mysqldump --result-file` en `CMS-EVARISTO(ASSETS)\respaldos\`. Primer respaldo de las jornadas: `evaristo_cms-jornada-correcciones-2026-12-06T0151Z.sql` (5/12/2026, 64 MB, 18 tablas, completo). Los siguientes, con el mismo nombre y su fecha. Después de las etapas 1 y 2 de la fase C: `evaristo_cms-jornada-correcciones-2026-12-07T0310Z.sql` (7/12/2026, 18 tablas, completo), con una copia en el pendrive de Mariano (`E:\evaristo-respaldos\2026-12-07T0310Z\`, verificada con el hash, junto con `real\subidas`: 2 archivos).

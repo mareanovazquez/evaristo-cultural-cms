@@ -1,6 +1,6 @@
 # Fase 7: migración completa y lanzamiento
 
-Estado al 6/12/2026. Lo duradero de la fase 7. El plan con el que se llegó hasta acá, etapa por etapa, está en `plan-proximos-pasos.md` (temporal); las decisiones, en `plan-implementacion.md` (79 a 91); la guía para instalar el sitio, en `guia-despliegue.md`; los pendientes técnicos, en `pendientes.md`; lo manual para después del lanzamiento, en `tareas-con-el-sitio-corriendo.md`.
+Estado al 7/12/2026. Lo duradero de la fase 7. El plan con el que se llegó hasta acá, etapa por etapa, está en `plan-proximos-pasos.md` (temporal); las decisiones, en `plan-implementacion.md` (79 a 91); la guía para instalar el sitio, en `guia-despliegue.md`; los pendientes técnicos, en `pendientes.md`; lo manual para después del lanzamiento, en `tareas-con-el-sitio-corriendo.md`.
 
 ## Dónde estamos
 
@@ -26,7 +26,7 @@ Estado al 6/12/2026. Lo duradero de la fase 7. El plan con el que se llegó hast
 - **Despliegue:** la guía para un VPS genérico y los archivos de `despliegue/`, con los respaldos y la prueba de restauración probados en la Lenovo.
 
 **Lo que sigue (no depende del proveedor):**
-0. **Correcciones del contenido migrado antes de lanzar (decisión 93), divididas en las fases A a E el 5/12/2026** (`tareas-con-el-sitio-corriendo.md`). **Fases A (5/12/2026) y B (6/12/2026) hechas**: respaldo, `.env.real` y `npm run dev:real`, administrador en la real, textos alternativos «null» y títulos. **Sigue la fase C, en tres etapas** (firmas en el cuerpo, títulos con el autor adentro, notas al pie; detalle en `tareas-con-el-sitio-corriendo.md`). Antes de la jornada: respaldo de la real.
+0. **Correcciones del contenido migrado antes de lanzar (decisión 93), divididas en las fases A a E el 5/12/2026** (`tareas-con-el-sitio-corriendo.md`). **Fases A (5/12/2026) y B (6/12/2026) hechas**: respaldo, `.env.real` y `npm run dev:real`, administrador en la real, textos alternativos «null» y títulos. **Fase C hecha (6 y 7/12/2026)**, en tres etapas: firmas en el cuerpo, títulos con el autor adentro y notas al pie (detalle en `tareas-con-el-sitio-corriendo.md`). **Sigue la fase D** (listas para Roxana). Antes de la jornada: respaldo de la real.
 1. **Cierre de la fase 4** (punto 9). **Quedó pendiente a pedido de Mariano (11/11/2026):** repasar los mensajes del panel (la parte técnica) y coordinar con Roxana la prueba con alguien de la editorial (`guia-prueba-editorial.md`).
 2. Los cambios del front «menos lavado», cuando haya devolución de la directora.
 3. Opcional: borrar `plan-proximos-pasos.md` (temporal; lo vigente ya está acá y en `pendientes.md`).
