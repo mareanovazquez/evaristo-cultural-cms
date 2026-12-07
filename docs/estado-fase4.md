@@ -316,7 +316,7 @@ Está en `testing-tiptap/src/editor` (unas 1.100 líneas) y `App.tsx` (793 líne
 **Paso 7: administración.** ~~Usuarios y roles (7a), autores (7b), secciones y categorías (7c), revisión de la migración (7d) y menú lateral con cierre (7e).~~ Hecho el 23/10/2026 (ver las secciones «Paso 7»).
 
 **Paso 8: cierre** (en curso desde el 23/10/2026; ver la sección «Paso 8»).
-- ~~Mensajes de error en lenguaje común en todo el panel~~, ~~política de contenido para el sitio y el panel~~, ~~`trust proxy` por variable~~, ~~registro de quién editó y publicó cada artículo~~ y ~~guía de la prueba~~: hecho. Falta **hacer la prueba con alguien de la editorial**: criterio de cierre de la fase (una persona no técnica carga y publica una nota completa sin ayuda), con `docs/guia-prueba-editorial.md`.
+- ~~Mensajes de error en lenguaje común en todo el panel~~, ~~política de contenido para el sitio y el panel~~, ~~`trust proxy` por variable~~, ~~registro de quién editó y publicó cada artículo~~ y ~~guía de la prueba~~: hecho. Falta **hacer la prueba con alguien de la editorial**: criterio de cierre de la fase (una persona no técnica carga y publica una nota completa sin ayuda), con `docs/guia-prueba-editorial.md`. **Se hace después del lanzamiento, en producción (decidido por Mariano el 7/12/2026)**: la fase 4 queda abierta hasta entonces.
 - Para cuando haya hosting y correo: ~~recuperación de contraseña por correo~~ (hecha el 11/11/2026, decisión 92; funciona en cuanto se cargue el SMTP) y límite de intentos que sobreviva a reinicios (hoy vive en memoria).
 - Pruebas de las pantallas del panel: hechas en jsdom (`test:pantalla`); falta mirarlas en un navegador.
 

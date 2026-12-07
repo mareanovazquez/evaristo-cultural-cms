@@ -4,6 +4,8 @@ Es el **criterio de cierre de la fase 4**: una persona de la editorial, que no e
 
 Se hizo el 23/10/2026. Las partes entre corchetes `[ ]` son para completar durante la prueba.
 
+**La prueba se hace después del lanzamiento, en producción (decidido por Mariano el 7/12/2026).** Cambia lo siguiente: la base es la real del servidor y lo que se publica se ve en el sitio. Conviene que la nota sea una real que la editorial quiera publicar (la prueba es, a la vez, la primera publicación); si es una de prueba, borrarla apenas termina. Se entra por la dirección del sitio (`https://<dominio>/admin/`), sin `npm run build` ni arranque local. Lo que haya que corregir se sube con el procedimiento de actualizaciones de `guia-despliegue.md`. El paso 1 y el 2 de abajo valen solo si se hiciera en la Lenovo.
+
 ## Antes de empezar (lo prepara Mariano o quien dé soporte)
 
 1. **Base y datos.** La prueba se hace contra `evaristo_cms_dev` (una copia): todo lo que se cargue se puede borrar sin consecuencias. Comprobar que la base 3308 esté arriba.
