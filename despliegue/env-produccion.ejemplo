@@ -12,6 +12,8 @@ DATABASE_URL="mysql://evaristo_app:CLAVE_APP@127.0.0.1:3308/evaristo_cms"
 MEDIA_DIR=/srv/evaristo/datos/originales
 MEDIA_DIR_SUBIDAS=/srv/evaristo/datos/subidas
 MEDIA_DIR_VARIANTES=/srv/evaristo/datos/variantes
+# Los respaldos diarios (respaldar.sh), para bajarlos desde el panel (pantalla «Respaldos», solo administrador).
+RESPALDOS_DIR=/var/backups/evaristo
 
 # Correo saliente del hosting (formulario de contacto). Ver el README, «Variables de entorno».
 SMTP_HOST=

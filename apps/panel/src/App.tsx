@@ -12,6 +12,7 @@ import { Recuperar } from "./paginas/Recuperar";
 import { Restablecer } from "./paginas/Restablecer";
 import { Revision } from "./paginas/Revision";
 import { RevisionLista } from "./paginas/RevisionLista";
+import { Respaldos } from "./paginas/Respaldos";
 import { Sitio } from "./paginas/Sitio";
 import { NuevoArticulo } from "./paginas/NuevoArticulo";
 import { Usuarios } from "./paginas/Usuarios";
@@ -73,6 +74,9 @@ export function App() {
             </Route>
             <Route element={<ConPermiso permiso="sitio.configurar" />}>
               <Route path="sitio" element={<Sitio />} />
+            </Route>
+            <Route element={<ConPermiso permiso="respaldos.descargar" />}>
+              <Route path="respaldos" element={<Respaldos />} />
             </Route>
             <Route element={<ConPermiso permiso="usuarios.gestionar" />}>
               <Route path="usuarios" element={<Usuarios />} />

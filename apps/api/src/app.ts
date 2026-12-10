@@ -15,6 +15,7 @@ import { crearRutasAdminClasificacion } from "./admin/clasificacion.js";
 import { crearRutasAdminEdicion } from "./admin/edicion.js";
 import { crearRutasAdminImagenes } from "./admin/imagenes.js";
 import { crearRutasAdminPublicacion } from "./admin/publicacion.js";
+import { crearRutasAdminRespaldos } from "./admin/respaldos.js";
 import { crearRutasAdminRevision } from "./admin/revision.js";
 import { crearRutasAdminSitio } from "./admin/sitio.js";
 import { crearRutasAdminUsuarios } from "./admin/usuarios.js";
@@ -44,6 +45,8 @@ export interface OpcionesApp {
   dirSubidas?: string | undefined;
   /** Caché en disco de las variantes de tamaño (decisión 83). Por defecto, la variable MEDIA_DIR_VARIANTES; sin ella, ?w se ignora. */
   dirVariantes?: string | undefined;
+  /** Carpeta de los respaldos diarios (la de despliegue/respaldar.sh). Por defecto, la variable RESPALDOS_DIR; sin ella, no hay respaldos para bajar. */
+  dirRespaldos?: string | undefined;
   /** Para las pruebas: reemplaza partes de la autenticación (repositorio, límite de intentos, cookie Secure). */
   auth?: Partial<OpcionesAuth>;
   /** Proxies de confianza (ver `confiarEnProxy`). Por defecto, la variable TRUST_PROXY; sin ella, ninguno. */
@@ -104,11 +107,13 @@ export function crearApp(prisma: PrismaClient = obtenerClientePrisma(), opciones
   app.use(["/api/admin/secciones", "/api/admin/categorias"], auth.exigirPermiso("clasificacion.gestionar"));
   // Topbar y banner del sitio: solo el administrador.
   app.use(["/api/admin/sitio", "/api/admin/banner"], auth.exigirPermiso("sitio.configurar"));
+  // Bajar los respaldos diarios: solo el administrador.
+  app.use("/api/admin/respaldos", auth.exigirPermiso("respaldos.descargar"));
   // Herramientas de revisión de la migración: editor y administrador.
   app.use("/api/admin/revision", auth.exigirPermiso("revision.usar"));
   // Borrar imágenes de la biblioteca: editor y administrador.
   app.delete("/api/admin/imagenes/:id", auth.exigirPermiso("imagenes.borrar"));
-  app.use("/api/admin", crearRutasAdminUsuarios(prisma, auth.exigirPermiso("usuarios.gestionar")), crearRutasAdminAutores(prisma), crearRutasAdminClasificacion(prisma), crearRutasAdminRevision(prisma), crearRutasAdminSitio(prisma), crearRutasAdminBanner(prisma, { dirSubidas }), crearRutasAdminArticulos(prisma), crearRutasAdminEdicion(prisma), crearRutasAdminPublicacion(prisma), crearRutasAdminImagenes(prisma, { dirSubidas }));
+  app.use("/api/admin", crearRutasAdminUsuarios(prisma, auth.exigirPermiso("usuarios.gestionar")), crearRutasAdminAutores(prisma), crearRutasAdminClasificacion(prisma), crearRutasAdminRevision(prisma), crearRutasAdminSitio(prisma), crearRutasAdminBanner(prisma, { dirSubidas }), crearRutasAdminRespaldos({ dir: "dirRespaldos" in opciones ? opciones.dirRespaldos : process.env["RESPALDOS_DIR"] || undefined }), crearRutasAdminArticulos(prisma), crearRutasAdminEdicion(prisma), crearRutasAdminPublicacion(prisma), crearRutasAdminImagenes(prisma, { dirSubidas }));
 
   // Formulario de contacto del sitio público (no necesita sesión; sí que el pedido venga del propio sitio).
   app.use("/api/contacto", crearRutasContacto(opciones.contacto ?? { enviar: envioDesdeEntorno() }));

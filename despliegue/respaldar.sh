@@ -6,11 +6,13 @@
 #   2) Las imágenes subidas desde el panel (MEDIA_DIR_SUBIDAS): un .tar.gz. Los originales migrados no cambian y ya tienen tres copias
 #      fuera del servidor (Lenovo, backup2 y Drive), así que no se respaldan todos los días.
 #   3) Borra los respaldos de más de DIAS días. Nunca borra el que acaba de hacer.
+#   4) Deja la carpeta legible (no escribible) para el grupo del servicio (GRUPO_LECTURA), así el panel puede bajar el último respaldo
+#      (pantalla «Respaldos», solo administrador). Nadie más puede leerla. Los temporales se crean con umask 077 y no se ven hasta terminar.
 #
 # Credenciales: un archivo de opciones de MySQL legible solo por root (CREDENCIALES), nunca en la línea de comandos ni en el repo.
 # Variables (con su valor por defecto):
 #   BASE=evaristo_cms   DESTINO=/var/backups/evaristo   CREDENCIALES=/etc/evaristo/respaldo.cnf
-#   SUBIDAS=/srv/evaristo/datos/subidas   DIAS=14   MYSQL_BIN=(vacío: los del PATH)
+#   SUBIDAS=/srv/evaristo/datos/subidas   DIAS=14   MYSQL_BIN=(vacío: los del PATH)   GRUPO_LECTURA=evaristo (vacío: solo root)
 set -euo pipefail
 umask 077
 
@@ -19,6 +21,7 @@ DESTINO="${DESTINO:-/var/backups/evaristo}"
 CREDENCIALES="${CREDENCIALES:-/etc/evaristo/respaldo.cnf}"
 SUBIDAS="${SUBIDAS:-/srv/evaristo/datos/subidas}"
 DIAS="${DIAS:-14}"
+GRUPO_LECTURA="${GRUPO_LECTURA-evaristo}"
 BIN="${MYSQL_BIN:+$MYSQL_BIN/}"
 
 fallar() {
@@ -64,3 +67,15 @@ fi
 borrados=$(find "$DESTINO/base" "$DESTINO/subidas" -maxdepth 1 -type f \( -name '*.sql.gz' -o -name '*.tar.gz' \) \
   ! -path "$final" ${final_subidas:+! -path "$final_subidas"} -mtime +"$DIAS" -print -delete | wc -l)
 echo "Rotación: $borrados respaldo(s) de más de $DIAS días borrados."
+
+# ---------------------------------------------------------------- 4) lectura para el panel
+if [ -n "$GRUPO_LECTURA" ]; then
+  if getent group "$GRUPO_LECTURA" > /dev/null; then
+    chgrp "$GRUPO_LECTURA" "$DESTINO" "$DESTINO/base" "$DESTINO/subidas"
+    chmod 750 "$DESTINO" "$DESTINO/base" "$DESTINO/subidas"
+    find "$DESTINO/base" "$DESTINO/subidas" -maxdepth 1 -type f \( -name '*.sql.gz' -o -name '*.tar.gz' \) -exec chgrp "$GRUPO_LECTURA" {} + -exec chmod 640 {} +
+    echo "Lectura: el grupo $GRUPO_LECTURA puede leer los respaldos (para bajarlos desde el panel)."
+  else
+    echo "Lectura: no existe el grupo $GRUPO_LECTURA; los respaldos quedan solo para root (el panel no los puede bajar)."
+  fi
+fi

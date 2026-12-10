@@ -131,6 +131,10 @@ let articulosRevision: J[] = [
   { id: 31, wpId: 3100, titulo: 'El camino de SEDA', estado: 'PUBLICADO', publicadoEn: '2020-05-01T00:00:00.000Z', altPendientes: 2, seccion: { id: 1, nombre: 'Cine', interna: false }, autores: ['Ana'], avisos: [{ codigo: 'palabra_ambigua', etiqueta: 'Palabra ambigua en el título', revisado: false, por: null, en: null }, { codigo: 'nota_duplicada', etiqueta: 'Nota al pie repetida', revisado: true, por: 'Beto', en: '2026-10-22T10:00:00.000Z' }], ruta: '/2020/05/01/el-camino-de-seda/' },
   { id: 32, wpId: 3200, titulo: 'Sin dueño', estado: 'BORRADOR', publicadoEn: null, altPendientes: 0, seccion: { id: 9, nombre: 'Sin asignar', interna: true }, autores: [], avisos: [], ruta: null },
 ]
+// Respaldos
+let respaldosServidos: J = { estado: "ok", configurado: true, base: null, subidas: null }
+let respuestaDescarga: { estado: number; cuerpo: Uint8Array | J } = { estado: 200, cuerpo: new Uint8Array([1, 2, 3]) }
+const descargasPedidas: string[] = []
 // Sitio (topbar)
 let topbarServido: J = { activo: true, texto: 'Conseguí los libros en la tienda', enlace: 'https://tienda.ejemplo.org' }
 const pedidosSitio: J[] = []
@@ -336,6 +340,14 @@ globalThis.fetch = (async (entrada: string | URL | Request, init?: RequestInit) 
     if (sobreRevision[3] === 'seccion') articulosRevision = articulosRevision.map((a) => (a['id'] === id ? { ...a, seccion: { id: cuerpo['seccionId'], nombre: 'Cine', interna: false } } : a))
     if (metodo === 'DELETE') articulosRevision = articulosRevision.filter((a) => a['id'] !== id)
     return responder(200, { estado: 'ok', por: cuerpo['revisado'] ? 'Prueba' : null })
+  }
+  // Respaldos
+  if (url === '/api/admin/respaldos' && metodo === 'GET') return responder(200, respaldosServidos)
+  if (/^\/api\/admin\/respaldos\/(base|subidas)$/.test(url) && metodo === 'GET') {
+    descargasPedidas.push(url)
+    const { estado, cuerpo } = respuestaDescarga
+    if (cuerpo instanceof Uint8Array) return new Response(cuerpo as Uint8Array<ArrayBuffer>, { status: estado, headers: { 'Content-Type': 'application/gzip' } })
+    return responder(estado, cuerpo)
   }
   // Sitio (topbar)
   if (url === '/api/admin/sitio') {
@@ -1508,7 +1520,7 @@ await t('el menú muestra Usuarios solo a quien tiene el permiso, y los roles se
   document.body.replaceChildren()
   const admin = await montar('/')
   await hasta(() => !!document.querySelector('nav a'), 'el menú')
-  assert.deepEqual(enlaces(), ['Artículos', 'Autores', 'Secciones y categorías', 'Revisión', 'Usuarios'])
+  assert.deepEqual(enlaces(), ['Artículos', 'Autores', 'Secciones y categorías', 'Revisión', 'Usuarios', 'Respaldos'])
   assert.ok(document.querySelector('.menu-usuario-rol')!.textContent === 'administrador')
   await act(async () => admin.unmount())
   usuarioServido = { id: 4, email: 'rita@b.c', nombre: 'Rita', rol: 'REDACTOR', debeCambiarClave: false, permisos: ['articulos.crear'] }
@@ -2476,7 +2488,7 @@ await t('Menú lateral: en escritorio arranca desplegado, se pliega a íconos co
   // Plegado, cada enlace conserva su nombre (texto oculto a la vista) y una ayuda al pasar el mouse; todos tienen ícono
   const enlacesMenu = [...document.querySelectorAll('nav a.menu-enlace')]
   assert.ok(enlacesMenu.length >= 5 && enlacesMenu.every((a) => a.querySelector('svg[aria-hidden="true"]') && a.querySelector('.menu-texto')!.textContent === a.getAttribute('title')))
-  assert.deepEqual(enlaces(), ['Artículos', 'Autores', 'Secciones y categorías', 'Revisión', 'Usuarios'], 'los mismos enlaces plegado y desplegado')
+  assert.deepEqual(enlaces(), ['Artículos', 'Autores', 'Secciones y categorías', 'Revisión', 'Usuarios', 'Respaldos'], 'los mismos enlaces plegado y desplegado')
   assert.equal(document.querySelector('.menu-enlace[aria-current="page"]')!.textContent, 'Artículos', 'marca dónde estás')
   await act(async () => r.unmount())
   // Una visita nueva lo encuentra como se dejó
@@ -2945,6 +2957,131 @@ await t('Ventana de confirmación: reemplaza al aviso del navegador, empieza en 
     confirmarEnPruebas.responder = responder
     await act(async () => r.unmount())
   }
+})
+
+// ---------- Respaldos ----------
+const hace = (dias: number) => new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString()
+const botonesDescargar = () => [...document.querySelectorAll('button')].filter((b) => b.textContent === 'Descargar' || b.textContent === 'Descargando…') as HTMLButtonElement[]
+/** Una ventana de «Guardar como» de mentira: guarda lo que se escribe, si se cerró y si se descartó. */
+const guardarComo = (opciones: { cancelar?: boolean } = {}) => {
+  const registro = { elegido: null as string | null, escrito: [] as number[], cerrado: false, descartado: false }
+  ;(window as unknown as Record<string, unknown>).showSaveFilePicker = async (o: { suggestedName: string }) => {
+    if (opciones.cancelar) throw new DOMException('cancelado', 'AbortError')
+    registro.elegido = o.suggestedName
+    return {
+      createWritable: async () =>
+        new WritableStream<Uint8Array>({
+          write: (parte) => { registro.escrito.push(...parte) },
+          close: () => { registro.cerrado = true },
+          abort: () => { registro.descartado = true },
+        }),
+    }
+  }
+  return registro
+}
+const sinGuardarComo = () => { delete (window as unknown as Record<string, unknown>).showSaveFilePicker }
+
+await t('Respaldos: solo el administrador los ve (en el menú y por la dirección)', async () => {
+  usuarioServido = { id: 4, email: 'ed@b.c', nombre: 'Eli', rol: 'EDITOR', debeCambiarClave: false, permisos: ['articulos.crear'] }
+  const e = await montar('/respaldos')
+  await hasta(() => document.querySelector('h1')?.textContent === 'Artículos', 'el editor vuelve al listado')
+  assert.ok(!enlaces().includes('Respaldos'), 'no está en el menú')
+  assert.ok(!enlaces().includes('Usuarios'), 'ni el grupo de administración')
+  await act(async () => e.unmount())
+  usuarioServido = { id: 1, email: 'a@b.c', nombre: 'Prueba', rol: 'ADMINISTRADOR', debeCambiarClave: false, permisos: ['articulos.crear', 'usuarios.gestionar'] }
+})
+
+await t('Respaldos: muestra el último de cada uno con fecha y tamaño, el aviso de datos privados y si alguno es viejo', async () => {
+  respaldosServidos = {
+    estado: 'ok',
+    configurado: true,
+    base: { nombre: 'evaristo_cms-2026-12-10T041502Z.sql.gz', fecha: hace(0.2), bytes: 12_900_000 },
+    subidas: { nombre: 'subidas-2026-12-01T041503Z.tar.gz', fecha: hace(9), bytes: 2048 },
+  }
+  sinGuardarComo()
+  const r = await montar('/respaldos')
+  await hasta(() => botonesDescargar().length === 2, 'la pantalla')
+  assert.equal(document.querySelector('h1')?.textContent, 'Respaldos')
+  assert.ok(enlaces().includes('Respaldos'), 'en el menú del administrador')
+  assert.equal(document.querySelector('.menu-enlace[aria-current="page"]')?.textContent, 'Respaldos')
+  assert.ok(texto().includes('La base de datos') && texto().includes('Las imágenes subidas desde el panel'))
+  assert.ok(texto().includes('(12 MB)'), 'el tamaño de la base')
+  assert.ok(texto().includes('(2 KB)'), 'el tamaño de las subidas')
+  assert.ok(texto().includes('datos privados'), 'avisa que los archivos son privados')
+  assert.equal([...document.querySelectorAll('.grupo .aviso-alerta')].length, 1, 'solo el respaldo viejo tiene aviso')
+  assert.ok(texto().includes('Este respaldo tiene más de 2 días'))
+  assert.ok(texto().includes('usá Chrome o Edge'), 'sin «Guardar como», explica cómo elegir dónde guardar')
+  await act(async () => r.unmount())
+})
+
+await t('Respaldos: sin «Guardar como», descarga común con el enlace de la API', async () => {
+  sinGuardarComo()
+  const clics: Array<{ href: string; download: string }> = []
+  const clicOriginal = window.HTMLAnchorElement.prototype.click
+  window.HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) { clics.push({ href: this.getAttribute('href') ?? '', download: this.download }) }
+  try {
+    const r = await montar('/respaldos')
+    await hasta(() => botonesDescargar().length === 2, 'la pantalla')
+    await clic(botonesDescargar()[0]!)
+    assert.deepEqual(clics, [{ href: '/api/admin/respaldos/base', download: 'evaristo_cms-2026-12-10T041502Z.sql.gz' }])
+    assert.ok(texto().includes('Empezó la descarga de evaristo_cms-2026-12-10T041502Z.sql.gz'))
+    assert.equal(document.querySelectorAll('a[download]').length, 0, 'el enlace temporal no queda en la página')
+    await act(async () => r.unmount())
+  } finally {
+    window.HTMLAnchorElement.prototype.click = clicOriginal
+  }
+})
+
+await t('Respaldos: con «Guardar como», guarda el archivo entero donde se eligió', async () => {
+  const registro = guardarComo()
+  respuestaDescarga = { estado: 200, cuerpo: new Uint8Array([31, 139, 8, 0, 7, 7]) }
+  descargasPedidas.length = 0
+  const r = await montar('/respaldos')
+  await hasta(() => botonesDescargar().length === 2, 'la pantalla')
+  assert.ok(!texto().includes('usá Chrome o Edge'), 'con «Guardar como» no hace falta la explicación')
+  await clic(botonesDescargar()[1]!)
+  await hasta(() => !!document.querySelector('.aviso-ok'), 'terminó')
+  assert.equal(registro.elegido, 'subidas-2026-12-01T041503Z.tar.gz', 'propone el nombre del respaldo')
+  assert.deepEqual(descargasPedidas, ['/api/admin/respaldos/subidas'])
+  assert.deepEqual(registro.escrito, [31, 139, 8, 0, 7, 7], 'lo escribió entero')
+  assert.equal(registro.cerrado, true)
+  assert.ok(document.querySelector('.aviso-ok')!.textContent!.includes('Listo: guardamos subidas-2026-12-01T041503Z.tar.gz'))
+  assert.ok(botonesDescargar().every((b) => !b.disabled && b.textContent === 'Descargar'), 'los botones vuelven a estar disponibles')
+  await act(async () => r.unmount())
+})
+
+await t('Respaldos: cerrar «Guardar como» no baja nada; si la API falla, descarta el archivo y lo dice', async () => {
+  descargasPedidas.length = 0
+  guardarComo({ cancelar: true })
+  const r = await montar('/respaldos')
+  await hasta(() => botonesDescargar().length === 2, 'la pantalla')
+  await clic(botonesDescargar()[0]!)
+  assert.deepEqual(descargasPedidas, [], 'no pidió el respaldo')
+  assert.ok(!document.querySelector('.aviso-ok') && !document.querySelector('.aviso-error'), 'sin mensajes')
+
+  const registro = guardarComo()
+  respuestaDescarga = { estado: 503, cuerpo: { estado: 'error', mensaje: 'El servidor no deja leer la carpeta de los respaldos.' } }
+  await clic(botonesDescargar()[0]!)
+  await hasta(() => !!document.querySelector('.aviso-error'), 'el error')
+  assert.equal(document.querySelector('.aviso-error')!.textContent, 'El servidor no deja leer la carpeta de los respaldos.')
+  assert.equal(registro.descartado, true, 'el archivo a medio hacer se descarta')
+  assert.equal(registro.cerrado, false)
+  await act(async () => r.unmount())
+  respuestaDescarga = { estado: 200, cuerpo: new Uint8Array([1, 2, 3]) }
+  sinGuardarComo()
+})
+
+await t('Respaldos: sin respaldos configurados o todavía sin ninguno, lo dice y no ofrece descargar', async () => {
+  respaldosServidos = { estado: 'ok', configurado: false, base: null, subidas: null }
+  const r = await montar('/respaldos')
+  await hasta(() => texto().includes('no hay respaldos configurados'), 'el aviso')
+  assert.equal(botonesDescargar().length, 0)
+  await act(async () => r.unmount())
+  respaldosServidos = { estado: 'ok', configurado: true, base: null, subidas: null }
+  const r2 = await montar('/respaldos')
+  await hasta(() => texto().includes('Todavía no hay ningún respaldo.'), 'sin respaldos')
+  assert.equal(botonesDescargar().length, 0)
+  await act(async () => r2.unmount())
 })
 
 console.log(`\n${ok} pruebas de la pantalla ok`)

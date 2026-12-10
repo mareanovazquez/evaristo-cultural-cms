@@ -256,11 +256,18 @@ export function Estructura() {
               </Enlace>
             </Grupo>
           )}
-          {puede("usuarios.gestionar") && (
+          {(puede("usuarios.gestionar") || puede("respaldos.descargar")) && (
             <Grupo titulo="Administración">
-              <Enlace a="/usuarios" icono="usuarios">
-                Usuarios
-              </Enlace>
+              {puede("usuarios.gestionar") && (
+                <Enlace a="/usuarios" icono="usuarios">
+                  Usuarios
+                </Enlace>
+              )}
+              {puede("respaldos.descargar") && (
+                <Enlace a="/respaldos" icono="respaldos">
+                  Respaldos
+                </Enlace>
+              )}
             </Grupo>
           )}
         </nav>

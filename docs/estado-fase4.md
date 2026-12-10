@@ -279,6 +279,17 @@ Decisión 77 del plan. Vive en la pantalla «Configuración del sitio», debajo 
 - **Tests:** `test:admin-banner` (permisos, interruptor, validaciones, guardado y orden, borrado de lo que no se usa, y el HTML del sitio), `test:banner` (script del banner en jsdom) y `test:pantalla` 92 (7 nuevas).
 - **Falta:** mirarlo en un navegador (fundido, puntos, el levantado al pasar el mouse, el celular y el arrastre con el dedo) y que la editorial dé las primeras imágenes. No hay límite de subidas por minuto ni «dónde se usa» en la biblioteca para el banner más allá del mensaje al borrar.
 
+## Respaldos desde el panel (10/12/2026)
+
+Decisión 94 del plan. Para bajar a la computadora o a un pendrive el último respaldo diario del servidor sin entrar por SSH.
+
+- **Permiso** `respaldos.descargar` (solo administrador; la descripción del rol lo menciona).
+- **API** (`apps/api/src/admin/respaldos.ts`): `GET /api/admin/respaldos` (si hay carpeta configurada y el último de la base y de las subidas: nombre, fecha y tamaño, sin la ruta del servidor) y `GET /api/admin/respaldos/base` y `/subidas` (el archivo como adjunto, `application/gzip`, sin caché). Lee `RESPALDOS_DIR` (opción `dirRespaldos` de `crearApp`); sin ella responde `configurado: false`. Elige el más nuevo por la fecha del nombre exacto que deja `respaldar.sh` e ignora temporales (`.part`, los que empiezan con punto), carpetas y cualquier otro archivo. Si el sistema no deja leer la carpeta, 503 con un mensaje que manda a la guía. Cada descarga se anota en el registro del servicio con el id del usuario.
+- **Panel** (`paginas/Respaldos.tsx`, `/respaldos`, en el grupo «Administración» del menú con el ícono `hard-drive-download` de Lucide): fecha, tamaño, aviso si tiene más de dos días, aviso de datos privados y «Descargar». Con `showSaveFilePicker` (Chrome y Edge) abre «Guardar como» y escribe la descarga directo en el archivo (`pipeTo`; si la API falla o se corta, el archivo se descarta); cerrar la ventana no baja nada. Sin él, un enlace de descarga común (la cookie de sesión viaja porque es del mismo sitio) y una ayuda para elegir dónde guardar.
+- **Servidor:** `respaldar.sh` deja `/var/backups/evaristo` y sus archivos legibles para el grupo `evaristo` (750 y 640; `GRUPO_LECTURA`, vacío para dejarlos solo de root). `RESPALDOS_DIR` en `env-produccion.ejemplo`.
+- **Tests:** `test:respaldos` (9, sin base: nombres, elección del último, permisos con sesiones de mentira, estado, descarga byte por byte, rutas armadas, sin carpeta o sin respaldos) y `test:pantalla` 107 (6 nuevas).
+- **Falta:** probarlo en el servidor (los permisos de la carpeta con el servicio corriendo de verdad) y en un navegador real («Guardar como» hacia un pendrive).
+
 ## Reglas y cosas a tener en cuenta del editor (lo duradero del plan del paso 4)
 
 - **Sin `localStorage` como respaldo del texto en edición:** la copia de seguridad es el borrador de cambios del servidor (y el autoguardado).

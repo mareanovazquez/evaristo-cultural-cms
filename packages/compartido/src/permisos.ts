@@ -10,7 +10,7 @@ export const NOMBRE_DE_ROL: Record<Rol, string> = { REDACTOR: "Redactor", EDITOR
 export const DESCRIPCION_DE_ROL: Record<Rol, string> = {
   REDACTOR: "Escribe y publica sus propios artículos, firmados con su ficha de autor.",
   EDITOR: "Edita y publica todos los artículos, y administra autores y la revisión de la migración.",
-  ADMINISTRADOR: "Todo lo anterior, más usuarios, secciones, categorías y el topbar del sitio.",
+  ADMINISTRADOR: "Todo lo anterior, más usuarios, secciones, categorías, el topbar del sitio y los respaldos.",
 };
 
 export const PERMISOS = [
@@ -34,12 +34,14 @@ export const PERMISOS = [
   "sitio.configurar",
   // Herramientas de revisión de la migración
   "revision.usar",
+  // Descargar los respaldos diarios del servidor (la base y las imágenes subidas desde el panel)
+  "respaldos.descargar",
 ] as const;
 export type Permiso = (typeof PERMISOS)[number];
 
 const DE_TODOS: Permiso[] = ["articulos.crear"];
 const DE_EDITOR: Permiso[] = ["articulos.gestionar.ajenos", "articulos.reasignar", "imagenes.borrar", "autores.elegir.cualquiera", "autores.crear", "autores.editar.ajenos", "revision.usar"];
-const DE_ADMINISTRADOR: Permiso[] = ["articulos.eliminar", "autores.eliminar", "clasificacion.gestionar", "sitio.configurar", "usuarios.gestionar"];
+const DE_ADMINISTRADOR: Permiso[] = ["articulos.eliminar", "autores.eliminar", "clasificacion.gestionar", "sitio.configurar", "usuarios.gestionar", "respaldos.descargar"];
 
 const TABLA: Record<Rol, ReadonlySet<Permiso>> = {
   REDACTOR: new Set(DE_TODOS),
