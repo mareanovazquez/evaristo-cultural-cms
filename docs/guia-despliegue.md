@@ -277,7 +277,7 @@ journalctl -u evaristo-respaldo -n 20           # tiene que terminar en «Restau
 systemctl list-timers evaristo-respaldo         # cuándo corre la próxima
 ```
 
-**Copia fuera del servidor:** los respaldos diarios están en el mismo disco que la base; si se pierde el servidor, se pierden con él (y el datacenter de Argentina de Nuthost no tiene backup automático). **Una vez por semana** (o al menos por mes) bajar el último respaldo de la base y de las subidas a la Lenovo o a un pendrive, y copiarlos a `backup2`.
+**Copia fuera del servidor:** los respaldos diarios están en el mismo disco que la base; si se pierde el servidor, se pierden con él (el backup automático de Nuthost es semanal: entre uno y otro, lo que se cargó en el panel solo está en el servidor). **Una vez por semana** (o al menos por mes) bajar el último respaldo de la base y de las subidas a la Lenovo o a un pendrive, y copiarlos a `backup2`.
 
 **Desde el panel (lo más simple):** «Administración» → «Respaldos» (solo administrador, decisión 94). Muestra la fecha y el tamaño del último de cada uno, avisa si tiene más de dos días (el respaldo diario estaría fallando) y los baja con «Descargar»: en Chrome y Edge abre «Guardar como» (ahí se elige el pendrive). Para eso, `RESPALDOS_DIR=/var/backups/evaristo` en el `.env` (paso 5) y `respaldar.sh` deja la carpeta legible para el grupo `evaristo` (`GRUPO_LECTURA`; la app no puede escribir ni borrar nada ahí, porque `ProtectSystem=strict` deja `/var` de solo lectura). La primera vez, comprobar que la pantalla muestre los dos respaldos; si dice que el servidor no deja leer la carpeta: `sudo systemctl start evaristo-respaldo` (el script arregla los permisos de lo que ya había) y `ls -l /var/backups/evaristo/base`.
 
