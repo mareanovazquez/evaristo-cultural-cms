@@ -63,6 +63,14 @@ Con lo que se decida, completar las variables del paso 5 y probar un envío real
    sudo ufw allow 443
    sudo ufw enable
    ```
+   `ufw` bloquea lo que entra y deja salir todo (la configuración de fábrica), así que no hace falta abrir puertos para el correo.
+   **Probar enseguida la salida del correo**, antes de instalar lo demás: si está cerrada, hay que pedírselo al proveedor o cambiar el envío a una API (ver «Antes de empezar: el correo»).
+   ```bash
+   nc -vz -w 5 smtp.gmail.com 587
+   nc -vz -w 5 smtp.gmail.com 465
+   nc -vz -w 5 smtp-relay.brevo.com 587
+   ```
+   Cada línea tiene que decir `succeeded`. Si dice `timed out`, ese puerto está cerrado.
 5. Hora de Argentina (los respaldos corren de madrugada) y actualizaciones:
    ```bash
    sudo timedatectl set-timezone America/Argentina/Buenos_Aires
