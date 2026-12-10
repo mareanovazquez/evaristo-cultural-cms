@@ -27,9 +27,23 @@ internet ──443──> Caddy (HTTPS, Let's Encrypt) ──> Node 127.0.0.1:30
 
 En los comandos, `admin` es tu usuario con sudo en el servidor e `IP` su dirección.
 
-## Antes de empezar: el correo (a averiguar)
+## Antes de empezar: el correo
 
-Anotado el 27/11/2026, sin resolver. El sitio manda correos en dos casos: el formulario de contacto y la recuperación de contraseña del panel. Un VPS no suele traer correo (a diferencia de un hosting compartido) y muchos proveedores bloquean el envío por defecto. **No montar un servidor de correo propio en el VPS**: es delicado de mantener y los mensajes terminan en spam.
+**Elegido (10/12/2026, a confirmar con la editorial): el Gmail de la editorial, `evaristoeditorial@gmail.com`, para recibir y para mandar.** Sin cambios de código ni de DNS. En el `.env` del servidor (paso 5):
+
+```
+SMTP_HOST=smtp.gmail.com
+SMTP_PUERTO=465
+SMTP_SEGURO=true
+SMTP_USUARIO=evaristoeditorial@gmail.com
+SMTP_CLAVE=            # la contraseña de aplicación: solo acá
+CONTACTO_DESTINO=evaristoeditorial@gmail.com
+CORREO_REMITENTE="Evaristo Cultural <evaristoeditorial@gmail.com>"
+```
+
+Antes, alguien con acceso a la cuenta tiene que activar la **verificación en dos pasos** y crear una **contraseña de aplicación** (Cuenta de Google → Seguridad → Contraseñas de aplicaciones). Conviene crearla el día del despliegue y pegarla directo en el servidor: nunca por chat ni por correo. Si se cambia la contraseña de la cuenta de Google, la de aplicación deja de valer y el sitio no manda correos hasta crear otra. En la primera prueba, comprobar que los mensajes del formulario aparezcan en la bandeja de entrada (el Gmail se los manda a sí mismo) y no solo en «Enviados». Límite: unos 500 correos por día. Los correos de recuperación de contraseña salen desde el Gmail, no desde una dirección del dominio.
+
+Lo que sigue es el análisis del 27/11/2026, que llevó a esta elección. El sitio manda correos en dos casos: el formulario de contacto y la recuperación de contraseña del panel. Un VPS no suele traer correo (a diferencia de un hosting compartido) y muchos proveedores bloquean el envío por defecto. **No montar un servidor de correo propio en el VPS**: es delicado de mantener y los mensajes terminan en spam.
 
 **Qué averiguar:**
 1. ~~¿La editorial tiene hoy casillas `@evaristocultural.com.ar`?~~ **No tiene (Mariano, 5/12/2026)** y no se sabe si las va a tener. Se ve al elegir el VPS, según lo que ofrezca el proveedor (punto 2).
