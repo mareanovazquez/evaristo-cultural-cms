@@ -62,6 +62,13 @@ Con lo que se decida, completar las variables del paso 5 y probar un envío real
 
 ## 1. Primer ingreso y seguridad básica
 
+**Lo que fue distinto en Nuthost (11/12/2026).** Lo que se hizo en el VPS real, en lugar de los puntos 1 a 3 de abajo:
+- Nuthost no da `root` con clave: da un usuario **`evaristo` con contraseña** (por mail) y, por cloud-init, sudo sin contraseña (`/etc/sudoers.d/90-cloud-init-users`). Ese nombre choca con el usuario de la app (paso 3). Se entró con él, se cambió la contraseña (`passwd`), se creó el administrador (`adduser mareanovazquez`, `usermod -aG sudo mareanovazquez`) y se le pegó la clave pública de la Lenovo en `/home/mareanovazquez/.ssh/authorized_keys` (carpeta 700, archivo 600, dueño el usuario). **Comprobar con `groups` que tenga `sudo`** antes de seguir.
+- La configuración de SSH va en `/etc/ssh/sshd_config.d/00-evaristo.conf` (`PermitRootLogin no`, `PasswordAuthentication no`, `KbdInteractiveAuthentication no`): el nombre empieza con `00` porque en `sshd` gana el primer valor que se lee y Ubuntu puede traer un `50-cloud-init.conf` que habilita las contraseñas. Revisar con `sudo sshd -t`, reiniciar con `sudo systemctl restart ssh`, ver los valores con `sudo sshd -T | grep -Ei '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication)'` y probar desde otra ventana con `ssh -o PubkeyAuthentication=no evaristo@IP` (tiene que dar `Permission denied (publickey)`).
+- Después se borraron la regla de sudoers de cloud-init (`sudo rm /etc/sudoers.d/90-cloud-init-users`, revisar con `sudo visudo -c`) y el usuario de Nuthost (`sudo deluser --remove-home evaristo`, con su sesión cerrada). **La regla de sudoers hay que borrarla sí o sí**: si quedara, el `evaristo` de la app del paso 3 tendría sudo sin contraseña.
+- El VPS vino **sin swap**: se agregó un archivo de 2 GB (`fallocate -l 2G /swapfile`, `chmod 600`, `mkswap`, `swapon` y la línea `/swapfile none swap sw 0 0` en `/etc/fstab`).
+- **Después del primer `sudo reboot`, el servidor rechazó la clave** (12/12/2026, sin resolver: ver `estado-fase7.md`, «Lo que falta para el lanzamiento», punto 1). Hasta saber la causa, **no reiniciar sin tener una forma de entrar que no sea SSH** (consola del proveedor).
+
 1. Entrar con lo que dé el proveedor (en general `ssh root@IP`, con la clave SSH que se cargó al crear el VPS).
 2. Crear tu usuario y darle sudo y tu clave SSH:
    ```bash
